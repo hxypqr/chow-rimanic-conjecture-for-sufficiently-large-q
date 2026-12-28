@@ -1,0 +1,7 @@
+Excluded from proof replay (compiler support) FunctionFieldLRC.Quadratic.ShiftDecomposition.level._unsafe_rec
+Excluded from proof replay (compiler support) FunctionFieldLRC.Quadratic.Walk.tuples._unsafe_rec
+Excluded from proof replay (compiler support) FunctionFieldLRC.Quadratic.Removal.peak._unsafe_rec
+Excluded from proof replay (compiler support) FunctionFieldLRC.Quadratic.LinearRange.WidePath.run._unsafe_rec
+Excluded 4 unsafe or partial implementation declarations.
+Found 12 repeated identical declarations.
+Passed. Replayed 4629 distinct declarations with 3954 theorems across 321 modules over Mathlib.

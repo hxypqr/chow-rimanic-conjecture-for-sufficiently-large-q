@@ -1,0 +1,1178 @@
+Passed. Audited 4645 declarations including 3966 theorem declarations across 321 project modules.
+FunctionFieldLRC.Quadratic.NormCover.{u_1} {F : Type u_1} [Field F] (q k : ℕ) (S : Finset (Polynomial F)) : Prop
+FunctionFieldLRC.Quadratic.QuadraticThreshold.{u} : Prop
+FunctionFieldLRC.Quadratic.capture.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k : ℕ} {S : Finset (Polynomial F)}
+  (hk : 1 ≤ k) (hc : IsCoveringFamily D k S) (hN : S.card ≤ projectiveThreshold (Fintype.card F) k)
+  (hq : 100000000 * (k + 1) ^ 2 ≤ Fintype.card F) : Captured k S
+FunctionFieldLRC.Quadratic.seed_of_norm_cover.{u_1} {F : Type u_1} [Field F] {S : Finset (Polynomial F)} {k : ℕ}
+  [Fintype F] (hk : 1 ≤ k) (hS : NormCover (Fintype.card F) k S) (hN : S.card ≤ projectiveThreshold (Fintype.card F) k)
+  (hq : 100000000 * (k + 1) ^ 2 ≤ Fintype.card F) : LargeSeed k S
+FunctionFieldLRC.Quadratic.thin_blocks.{u_1} {F : Type u_1} [Field F] {S : Finset (Polynomial F)} {D k : ℕ} [Fintype F]
+  (hk : 1 ≤ k) (hS : IsCoveringFamily D k S) (hN : S.card ≤ projectiveThreshold (Fintype.card F) k)
+  (hq : 100000000 * (k + 1) ^ 2 ≤ Fintype.card F) :
+  ∃ v,
+    v.length ≤ 2 * k ∧
+      (∀ f ∈ v, f ∈ S) ∧
+        S.card ≤ 1000 * (excluded (12 * k) S v).card ∧
+          999 * S.card ≤ 1000 * (excluded (37 * k) S v).card ∧
+            ∀ (L : ℕ),
+              ∃ ι x b w,
+                (∀ (i : ι), b i ≠ 0 ∧ (b i).natDegree + w i ≤ D) ∧
+                  (∀ (j : Fin v.length), v.get j ∈ (blocks b w 1).range) ∧
+                    (∀ l ≤ L, Function.Injective ⇑(blocks b w (l + 1))) ∧
+                      ∑ i, (w i + (L + 1)) ≤ v.length * (L + 1) ∧
+                        Fintype.card ι ≤ v.length ∧ ThinDenominators (excluded (37 * k) S v) b w (37 * k) 10000
+FunctionFieldLRC.Quadratic.lower_of_free_outside.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k : ℕ}
+  {S I : Finset (Polynomial F)} (hS : IsCoveringFamily D k S) (hk : 2 ≤ k) (hq : k ≤ Fintype.card F + 1) (hI : I ⊆ S)
+  (hshort : Module.finrank F ↥(shifts (k - 1) I) + 2 ≤ Fintype.card F + (k - 1))
+  (hcount : (S \ I).card < Fintype.card F ^ k) (hfree : ∀ g ∈ S \ I, shifts k I ⊓ polynomialBlock k g = ⊥) :
+  projectiveThreshold (Fintype.card F) k ≤ S.card
+FunctionFieldLRC.Quadratic.many_overlaps.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k : ℕ}
+  {S I : Finset (Polynomial F)} (hS : IsCoveringFamily D k S) (hN : S.card < projectiveThreshold (Fintype.card F) k)
+  (hk : 2 ≤ k) (hq : k ≤ Fintype.card F + 1) (hq' : 2001 ≤ Fintype.card F) (hI : I ⊆ S) (hi : S.card ≤ 1000 * I.card)
+  (hshort : Module.finrank F ↥(shifts (k - 1) I) + 2 ≤ Fintype.card F + (k - 1))
+  (hfull : ∀ g ∈ S \ I, Module.finrank F ↥(shifts k I ⊓ polynomialBlock k g) < k) :
+  Fintype.card F ≤ 2000 * (overlaps k I S).card
+'FunctionFieldLRC.Quadratic.normCover_iff_exists_isCoveringFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.coveringNumber_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.lower_of_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.lower_of_frequent_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.Transition.deletion_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.Track.run_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.seed_of_norm_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.ShiftDecomposition.decomposition_tuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.thin_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.BlockIntersection.nonfree_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.Association.Law.miss_of_maxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.exists_large_eval_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.lower_of_free_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.many_overlaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.lower_of_section_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.quadratic_iff_no_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.many_partial_overlaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.counterexample_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.quadratic_iff_no_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.Numerator.diagonal_estimate.{u_1, u_2} {F : Type u_1} [Field F] [Fintype F] {D k : ℕ}
+  {S : Finset (Polynomial F)} {ι : Type u_2} {G : Finset ι} {I : ι → Finset (Polynomial F)} {b : ι → ℕ} (hk : 1 ≤ k)
+  (hS : IsCoveringFamily D k S) (hN : S.card ≤ projectiveThreshold (Fintype.card F) k) (hsub : ∀ j ∈ G, I j ⊆ S)
+  (hdis : (↑G).PairwiseDisjoint I) (hb : ∀ j ∈ G, 1 ≤ b j ∧ b j ≤ k)
+  (hg : ∀ j ∈ G, ∃ M B, Numerator.Group D (b j) (I j) M B) :
+  ∑ j ∈ G, ↑(I j).card ^ 2 / ↑(Fintype.card F) ^ (k + b j) ≤ 513 / (↑(Fintype.card F) - 1)
+'FunctionFieldLRC.Quadratic.Numerator.group_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.Numerator.exponent_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.Numerator.Group.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.Numerator.diagonal_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.conditional_moments.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k : ℕ}
+  {S J : Finset (Polynomial F)} {idx : Polynomial F → ℕ} {W : Submodule F (Polynomial F)} (hk : 0 < k)
+  (hS : IsCoveringFamily D k S) (hJ : J ⊆ S) (hi : Set.InjOn idx ↑J) (ho : ∀ g ∈ J, Outside k W g) :
+  (∀ g ∈ J,
+      ∀ (y : CoeffSpace F (D + k)),
+        0 ≤ z D k W J idx g y ∧ z D k W J idx g y ≤ p D k W g y ∧ p D k W g y ≤ 1 / ↑(Fintype.card F)) ∧
+    (∀ (y : CoeffSpace F (D + k)), Z D k W J idx y ≤ 1) ∧
+      beta (Fintype.card F) k J.card - delta (Fintype.card F) k S.card ≤
+          (∑ y, Z D k W J idx y) / ↑(Fintype.card F) ^ (D + k) ∧
+        ∀ E ⊆ J ×ˢ J,
+          (∑ y, ∑ r ∈ E, z D k W J idx r.1 y * z D k W J idx r.2 y) / ↑(Fintype.card F) ^ (D + k) ≤
+            ↑E.card / (↑(Fintype.card F) ^ k) ^ 2 + 2 * delta (Fintype.card F) k S.card +
+              beta (Fintype.card F) k J.card / ↑(Fintype.card F)
+FunctionFieldLRC.Quadratic.LinearRange.second_moment.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k : ℕ}
+  {S I J : Finset (Polynomial F)} {idx : Polynomial F → ℕ} {W : Submodule F (Polynomial F)} (hk : 0 < k)
+  (hS : IsCoveringFamily D k S) (hI : I ⊆ S) (hinner : ∀ f ∈ I, polynomialBlock k f ≤ W) (hJ : J = S \ I)
+  (hi : Set.InjOn idx ↑J) (ho : ∀ g ∈ J, Outside k W g) :
+  have q := Fintype.card F;
+  have β := beta q k J.card;
+  have Δ := delta q k S.card;
+  have m := (∑ y, Z D k W J idx y ^ 2) / ↑q ^ (D + k);
+  β - Δ ≤ m ∧ m ≤ β ^ 2 + 2 * Δ + β / ↑q
+FunctionFieldLRC.Quadratic.LinearRange.outer_gap_real.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k : ℕ}
+  {S I J : Finset (Polynomial F)} {W : Submodule F (Polynomial F)} (hk : 0 < k) (hS : IsCoveringFamily D k S)
+  (hI : I ⊆ S) (hinner : ∀ f ∈ I, polynomialBlock k f ≤ W) (hJ : J = S \ I) (ho : ∀ g ∈ J, Outside k W g) :
+  have q := Fintype.card F;
+  have β := ↑J.card / ↑q ^ k;
+  have Δ := ↑S.card / ↑q ^ k - 1;
+  β * (1 - β) ≤ 3 * Δ + β / ↑q
+FunctionFieldLRC.Quadratic.LinearRange.simultaneous_moments.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k N : ℕ}
+  {S J : Finset (Polynomial F)} {W : Submodule F (Polynomial F)} {C : ℕ} (h : NearCover D k N C S) (hk : 0 < k)
+  (hJ : J ⊆ S) (ho : ∀ g ∈ J, Outside k W g) :
+  ∃ u,
+    (∀ g ∈ J, ∀ (y : CoeffSpace F (D + k)), 0 ≤ u g y ∧ u g y ≤ p D k W g y ∧ p D k W g y ≤ 1 / ↑(Fintype.card F)) ∧
+      (∀ (y : CoeffSpace F (D + k)), ∑ g ∈ J, u g y ≤ 1) ∧
+        ∀ A ⊆ J,
+          have q := Fintype.card F;
+          have β := beta q k A.card;
+          have Δ := delta q k N;
+          β - Δ ≤ (∑ y, ∑ g ∈ A, u g y) / ↑q ^ (D + k) ∧
+            (∑ y, (∑ g ∈ A, u g y) ^ 2) / ↑q ^ (D + k) ≤ β ^ 2 + 2 * Δ + β / ↑q
+FunctionFieldLRC.Quadratic.LinearRange.uniform_mean_square.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k N : ℕ}
+  {S J : Finset (Polynomial F)} {idx : Polynomial F → ℕ} {W : Submodule F (Polynomial F)} {C : ℕ}
+  (h : NearCover D k N C S) (hk : 0 < k) (hN : N ≤ projectiveThreshold (Fintype.card F) k) (hJ : J ⊆ S)
+  (hi : Set.InjOn idx ↑J) (ho : ∀ g ∈ J, Outside k W g) {A : Finset (Polynomial F)} (ha : A ⊆ J) :
+  have q := ↑(Fintype.card F);
+  have β := beta (Fintype.card F) k A.card;
+  (∑ y, (selected D k W J idx A y - β) ^ 2) / q ^ (D + k) ≤ 8 / (q - 1)
+FunctionFieldLRC.Quadratic.LinearRange.near_second_moment.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k N : ℕ}
+  {S I J : Finset (Polynomial F)} {idx : Polynomial F → ℕ} {W : Submodule F (Polynomial F)} (hk : 0 < k)
+  (hS : FamilyInDegree D S) (hN : Fintype.card F ^ k ≤ N) (hn : S.card ≤ N)
+  (he : Cleaning.totalExcess D k S ≤ (N - Fintype.card F ^ k) * Fintype.card F ^ D) (hI : I ⊆ S)
+  (hinner : ∀ f ∈ I, polynomialBlock k f ≤ W) (hJ : J = S \ I) (hi : Set.InjOn idx ↑J) (ho : ∀ g ∈ J, Outside k W g) :
+  have q := Fintype.card F;
+  have β := beta q k J.card;
+  have Δ := delta q k N;
+  have m := (∑ y, Z D k W J idx y ^ 2) / ↑q ^ (D + k);
+  β - Δ - beta q k (N - S.card) ≤ m ∧ m ≤ β ^ 2 + 2 * Δ + β / ↑q
+FunctionFieldLRC.Quadratic.LinearRange.window_small.{u_1, u_2} {F : Type u_1} {ι : Type u_2} [Field F] [Fintype ι]
+  {f : ι → Polynomial F} {w : ι → ℕ} {D k s L R : ℕ} {S : Finset (Polynomial F)} [Fintype F] (hk : 0 < k)
+  (hS : IsCoveringFamily D k S) (hN : S.card ≤ projectiveThreshold (Fintype.card F) k) (hR : 1 ≤ R)
+  (hq : 4 * R + 1 ≤ Fintype.card F) (hL : s + 2 * k ≤ L + 2) (hi : Function.Injective ⇑(blocks f w (L + 1)))
+  (hsize : S.card ≤ R * {g ∈ S | g ∈ BlockIntersection.space f w (s + 1)}.card) :
+  (S.card - {g ∈ S | g ∈ BlockIntersection.space f w (s + 1)}.card) * (Fintype.card F - 1) ≤ 8 * R * S.card
+FunctionFieldLRC.Quadratic.LinearRange.divisor_dichotomy.{u_1} {F : Type u_1} [Field F] {D k : ℕ}
+  {S : Finset (Polynomial F)} [Fintype F] (hk : 0 < k) (hc : IsCoveringFamily D k S)
+  (hN : S.card ≤ projectiveThreshold (Fintype.card F) k) (hq : 9 ≤ Fintype.card F) (P : Polynomial F) (hP : P ≠ 0)
+  (r : ℕ) :
+  (homogeneousFibre D S P r).card * (Fintype.card F - 1) ≤ 16 * S.card ∨
+    (S.card - (homogeneousFibre D S P r).card) * (Fintype.card F - 1) ≤ 16 * S.card
+FunctionFieldLRC.Quadratic.LinearRange.near_divisor_dichotomy.{u_1} {F : Type u_1} [Field F] {D k N : ℕ}
+  {S : Finset (Polynomial F)} [Fintype F] {C : ℕ} (hk : 0 < k) (hD : FamilyInDegree D S) (hN : Fintype.card F ^ k ≤ N)
+  (hN₂ : N ≤ projectiveThreshold (Fintype.card F) k) (hn : S.card ≤ N)
+  (hC : (N - S.card) * (Fintype.card F - 1) ≤ C * N)
+  (he : Cleaning.totalExcess D k S ≤ (N - Fintype.card F ^ k) * Fintype.card F ^ D) (P : Polynomial F) (hP : P ≠ 0)
+  (r : ℕ) :
+  (homogeneousFibre D S P r).card * (Fintype.card F - 1) ≤ 2 * (5 + C) * N ∨
+    (S.card - (homogeneousFibre D S P r).card) * (Fintype.card F - 1) ≤ 2 * (5 + C) * N
+FunctionFieldLRC.Quadratic.LinearRange.frequent_common_multiple.{u_1} {F : Type u_1} [Field F] {D k : ℕ}
+  {S : Finset (Polynomial F)} [Fintype F] (hk : 0 < k) (hc : IsCoveringFamily D k S)
+  (hN : S.card ≤ projectiveThreshold (Fintype.card F) k) (hq : 65 ≤ Fintype.card F) :
+  ∃ P r,
+    P ≠ 0 ∧
+      (S.card - (homogeneousFibre D S P r).card) * (Fintype.card F - 1) ≤ 16 * S.card ∧
+        ∀ (Q : Polynomial F), Q ≠ 0 → ∀ (s : ℕ), S.card ≤ 2 * (homogeneousFibre D S Q s).card → Q ∣ P ∧ s ≤ r
+FunctionFieldLRC.Quadratic.LinearRange.remove_frequent.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k : ℕ}
+  {S : Finset (Polynomial F)} (hk : 0 < k) (hc : IsCoveringFamily D k S)
+  (hN : S.card ≤ projectiveThreshold (Fintype.card F) k) (hq : 65 ≤ Fintype.card F) : ReducedFamily D k S.card 0 16 S
+FunctionFieldLRC.Quadratic.LinearRange.NearCover.remove_frequent.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k N : ℕ}
+  {S : Finset (Polynomial F)} {C : ℕ} (h : NearCover D k N C S) (hk : 0 < k) (hN : Fintype.card F ^ k ≤ N)
+  (hN₂ : N ≤ projectiveThreshold (Fintype.card F) k) (hq : 4 * (4 * (5 + C)) + 1 ≤ Fintype.card F) :
+  ReducedFamily D k N C (4 * (5 + C)) S
+def FunctionFieldLRC.Quadratic.LinearRange.ReducedFamily.{u_1} : {F : Type u_1} →
+  [inst : Field F] → [Fintype F] → ℕ → ℕ → ℕ → ℕ → ℕ → Finset (Polynomial F) → Prop :=
+fun {F} [Field F] [Fintype F] D k N C R S =>
+  ∃ P r T,
+    P ≠ 0 ∧
+      P.natDegree + r ≤ D ∧
+        Finset.image (fun f => P * f) T = homogeneousFibre D S P r ∧
+          NearCover (D - (P.natDegree + r)) k N (C + R) T ∧
+            ∀ (Q : Polynomial F),
+              Q ≠ 0 →
+                ∀ (s : ℕ),
+                  0 < Q.natDegree + s →
+                    (homogeneousFibre (D - (P.natDegree + r)) T Q s).card * (Fintype.card F - 1) ≤ R * S.card
+structure FunctionFieldLRC.Quadratic.LinearRange.NearCover.{u_1} {F : Type u_1} [Field F] [Fintype F] (D k N C : ℕ)
+  (S : Finset (Polynomial F)) : Prop
+number of parameters: 8
+fields:
+  FunctionFieldLRC.Quadratic.LinearRange.NearCover.degree : FamilyInDegree D S
+  FunctionFieldLRC.Quadratic.LinearRange.NearCover.card : S.card ≤ N
+  FunctionFieldLRC.Quadratic.LinearRange.NearCover.loss : (N - S.card) * (Fintype.card F - 1) ≤ C * N
+  FunctionFieldLRC.Quadratic.LinearRange.NearCover.excess : Cleaning.totalExcess D k S ≤
+      (N - Fintype.card F ^ k) * Fintype.card F ^ D
+constructor:
+  FunctionFieldLRC.Quadratic.LinearRange.NearCover.mk.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k N C : ℕ}
+    {S : Finset (Polynomial F)} (degree : FamilyInDegree D S) (card : S.card ≤ N)
+    (loss : (N - S.card) * (Fintype.card F - 1) ≤ C * N)
+    (excess : Cleaning.totalExcess D k S ≤ (N - Fintype.card F ^ k) * Fintype.card F ^ D) : NearCover D k N C S
+'FunctionFieldLRC.Quadratic.LinearRange.conditional_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.outer_gap_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.simultaneous_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.uniform_mean_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.near_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.window_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.divisor_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.near_divisor_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.frequent_common_multiple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.remove_frequent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.NearCover.remove_frequent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.first_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.joint_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.interlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.extension_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.badMass_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.Gap.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.Z_eq_one_of_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.near_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.near_outer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.NearGap.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.scale_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.scale_totalExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.NearCover.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.exists_divided_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FunctionFieldLRC.Quadratic.LinearRange.WideSeed.{u_1} : {F : Type u_1} →
+  [inst : Field F] → [Fintype F] → ℕ → ℕ → Finset (Polynomial F) → Prop :=
+fun {F} [Field F] [Fintype F] D k S =>
+  ∃ v,
+    v.length ≤ 2 * k ∧
+      (∀ f ∈ v, f ∈ S) ∧
+        S.card ≤ 1000 * (excluded (12 * k ^ 2) S v).card ∧
+          (S.card - (excluded (37 * k ^ 2) S v).card) * (Fintype.card F - 1) ≤ 6000 * S.card ∧
+            (∀ (L : ℕ), SeedBlocks D L (37 * k ^ 2) S v) ∧ RareCore D k S v
+def FunctionFieldLRC.Quadratic.LinearRange.RareCore.{u_1} : {F : Type u_1} →
+  [inst : Field F] → [Fintype F] → ℕ → ℕ → Finset (Polynomial F) → List (Polynomial F) → Prop :=
+fun {F} [Field F] [Fintype F] D k S v =>
+  ∃ P r T,
+    P ≠ 0 ∧
+      P.natDegree + r ≤ D ∧
+        (∀ x ∈ T, P * x ∈ excluded (37 * k ^ 2) S v) ∧
+          NearCover (D - (P.natDegree + r)) k S.card 6016 T ∧
+            ∀ (Q : Polynomial F),
+              Q ≠ 0 →
+                ∀ (s : ℕ),
+                  0 < Q.natDegree + s →
+                    (homogeneousFibre (D - (P.natDegree + r)) T Q s).card * (Fintype.card F - 1) ≤ 16 * S.card
+FunctionFieldLRC.Quadratic.LinearRange.wide_capture.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k : ℕ}
+  {S : Finset (Polynomial F)} (hk : 1 ≤ k) (hc : IsCoveringFamily D k S)
+  (hN : S.card ≤ projectiveThreshold (Fintype.card F) k) (hq : 100000 ≤ Fintype.card F)
+  (hlin : 2400 * k + 1 ≤ Fintype.card F) :
+  ∃ v, v.length ≤ 2 * k ∧ (∀ f ∈ v, f ∈ S) ∧ S.card ≤ 1000 * (excluded (12 * k ^ 2) S v).card
+FunctionFieldLRC.Quadratic.LinearRange.wide_seed.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k : ℕ}
+  {S : Finset (Polynomial F)} (hk : 1 ≤ k) (hc : IsCoveringFamily D k S)
+  (hN : S.card ≤ projectiveThreshold (Fintype.card F) k) (hq : 100000 ≤ Fintype.card F)
+  (hlin : 48000 * k + 1 ≤ Fintype.card F) :
+  ∃ v,
+    v.length ≤ 2 * k ∧
+      (∀ f ∈ v, f ∈ S) ∧
+        S.card ≤ 1000 * (excluded (12 * k ^ 2) S v).card ∧
+          (S.card - (excluded (37 * k ^ 2) S v).card) * (Fintype.card F - 1) ≤ 6000 * S.card ∧
+            ∀ (L : ℕ), SeedBlocks D L (37 * k ^ 2) S v
+FunctionFieldLRC.Quadratic.LinearRange.wide_seed_explicit.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k : ℕ}
+  {S : Finset (Polynomial F)} (hk : 2 ≤ k) (hc : IsCoveringFamily D k S)
+  (hN : S.card ≤ projectiveThreshold (Fintype.card F) k) (hq : 50000 * k ≤ Fintype.card F) : WideSeed D k S
+FunctionFieldLRC.Quadratic.LinearRange.norm_cover_seed.{u_1} {F : Type u_1} [Field F] [Fintype F] {k : ℕ}
+  {S : Finset (Polynomial F)} (hk : 2 ≤ k) (hc : NormCover (Fintype.card F) k S)
+  (hN : S.card ≤ projectiveThreshold (Fintype.card F) k) (hq : 50000 * k ≤ Fintype.card F) :
+  ∃ D, IsCoveringFamily D k S ∧ WideSeed D k S
+FunctionFieldLRC.Quadratic.LinearRange.lower_of_spread.{u_1} {F : Type u_1} [Field F] [Fintype F] {k : ℕ}
+  {S : Finset (Polynomial F)} (hk : 2 ≤ k) (hc : NormCover (Fintype.card F) k S) (hq : 50000 * k ≤ Fintype.card F)
+  (hs :
+    ∀ (v : List (Polynomial F)),
+      v.length ≤ 2 * k →
+        (∀ f ∈ v, f ∈ S) → 6000 * S.card < (S.card - (excluded (37 * k ^ 2) S v).card) * (Fintype.card F - 1)) :
+  projectiveThreshold (Fintype.card F) k ≤ S.card
+FunctionFieldLRC.Quadratic.LinearRange.linear_iff_no_sublinear_counterexamples.{u} :
+  LinearThreshold ↔
+    ¬∃ q k,
+        (∀ (n : ℕ), 1 ≤ k n ∧ Bad (q n) (k n)) ∧
+          Filter.Tendsto q Filter.atTop Filter.atTop ∧ Filter.Tendsto (fun n => ↑(k n) / ↑(q n)) Filter.atTop (nhds 0)
+FunctionFieldLRC.Quadratic.LinearRange.one_over_50000_iff.{u_1} (F : Type u_1) [Field F] [Fintype F] {k : ℕ}
+  (hk : 1 ≤ k) (hs : ↑k ≤ 1 / 50000 * ↑(Fintype.card F)) :
+  coveringNumber F k = projectiveThreshold (Fintype.card F) k ↔ ¬∃ D S, Obstruction k D S ∧ WideSeed D k S
+FunctionFieldLRC.Quadratic.LinearRange.linear_iff_no_wide_obstruction.{u} :
+  LinearThreshold ↔
+    ∃ C,
+      50000 ≤ C ∧
+        ∀ (F : Type u) [inst : Field F] [inst_1 : Fintype F] (k : ℕ),
+          1 ≤ k → C * k ≤ Fintype.card F → ¬∃ D S, Obstruction k D S ∧ WideSeed D k S
+'FunctionFieldLRC.Quadratic.LinearRange.wide_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.wide_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.wide_seed_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.norm_cover_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.lower_of_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.linear_iff_no_sublinear_counterexamples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.one_over_50000_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.linear_iff_no_wide_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.thinP_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.thinP_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.loss_per_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.thin_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.scaled_wide_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.wide_path_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.wide_enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.rare_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.linear_iff_real_slope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def FunctionFieldLRC.Quadratic.LinearRange.Preserves.{u_1} : {F : Type u_1} →
+  [inst : Field F] → ℕ → Finset (Polynomial F) → (Polynomial F → Polynomial F) → Prop :=
+fun {F} [Field F] n I τ =>
+  ∀ (m : ℕ) (v c : Fin m → Polynomial F),
+    (∀ (i : Fin m), v i ∈ I) →
+      (∀ (i : Fin m), c i ∈ Polynomial.degreeLT F n) → (∑ i, τ (v i) * c i = 0 ↔ ∑ i, v i * c i = 0)
+structure FunctionFieldLRC.Quadratic.LinearRange.NearCover.{u_1} {F : Type u_1} [Field F] [Fintype F] (D k N C : ℕ)
+  (S : Finset (Polynomial F)) : Prop
+number of parameters: 8
+fields:
+  FunctionFieldLRC.Quadratic.LinearRange.NearCover.degree : FamilyInDegree D S
+  FunctionFieldLRC.Quadratic.LinearRange.NearCover.card : S.card ≤ N
+  FunctionFieldLRC.Quadratic.LinearRange.NearCover.loss : (N - S.card) * (Fintype.card F - 1) ≤ C * N
+  FunctionFieldLRC.Quadratic.LinearRange.NearCover.excess : Cleaning.totalExcess D k S ≤
+      (N - Fintype.card F ^ k) * Fintype.card F ^ D
+constructor:
+  FunctionFieldLRC.Quadratic.LinearRange.NearCover.mk.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k N C : ℕ}
+    {S : Finset (Polynomial F)} (degree : FamilyInDegree D S) (card : S.card ≤ N)
+    (loss : (N - S.card) * (Fintype.card F - 1) ≤ C * N)
+    (excess : Cleaning.totalExcess D k S ≤ (N - Fintype.card F ^ k) * Fintype.card F ^ D) : NearCover D k N C S
+def FunctionFieldLRC.Quadratic.LinearRange.RegularModel.{u_1} : {F : Type u_1} →
+  [inst : Field F] → [Fintype F] → ℕ → ℕ → ℕ → Finset (Polynomial F) → Prop :=
+fun {F} [Field F] [Fintype F] k n d S =>
+  ∃ I τ,
+    I ⊆ S ∧
+      Set.InjOn τ ↑I ∧
+        Preserves n I τ ∧
+          NearCover d k S.card 180 (Finset.image τ I) ∧
+            ∀ (P : Polynomial F),
+              P ≠ 0 →
+                ∀ (r : ℕ),
+                  0 < P.natDegree + r →
+                    (homogeneousFibre d (Finset.image τ I) P r).card * (Fintype.card F - 1) ≤ 148 * S.card
+def FunctionFieldLRC.Quadratic.LinearRange.DenseCore.{u_1} : {F : Type u_1} →
+  [inst : Field F] → [Fintype F] → ℕ → Finset (Polynomial F) → Finset (Polynomial F) → Prop :=
+fun {F} [Field F] [Fintype F] k S I =>
+  I ⊆ S ∧
+    (S.card - I.card) * (Fintype.card F - 1) ≤ 180 * S.card ∧ Module.finrank F ↥(shifts k I) ≤ 200000000000 * k ^ 3 + k
+structure FunctionFieldLRC.Quadratic.LinearRange.CompressedObstruction.{u_1} {F : Type u_1} [Field F] [Fintype F]
+  (k D : ℕ) (S : Finset (Polynomial F)) : Prop
+number of parameters: 6
+fields:
+  FunctionFieldLRC.Quadratic.LinearRange.CompressedObstruction.original : Obstruction k D S
+  FunctionFieldLRC.Quadratic.LinearRange.CompressedObstruction.order : 2 ≤ k
+  FunctionFieldLRC.Quadratic.LinearRange.CompressedObstruction.capture : ∃ v,
+      v.length ≤ 2 * k ∧
+        (∀ f ∈ v, f ∈ S) ∧
+          S.card ≤ 1000 * (excluded (2048 * k) S v).card ∧
+            (S.card - (excluded (4097 * k) S v).card) * (Fintype.card F - 1) ≤ 6000 * S.card
+  FunctionFieldLRC.Quadratic.LinearRange.CompressedObstruction.model : ∃ d ≤ 200000000000 * k ^ 3,
+      d ≤ Fintype.card F ^ 3 ∧ RegularModel k (2048 * k + 1) d S
+  FunctionFieldLRC.Quadratic.LinearRange.CompressedObstruction.core : ∃ I,
+      DenseCore k S I ∧
+        (Module.finrank F ↥(shifts k I) + 3 ≤ Fintype.card F + k → Fintype.card F ≤ 181 + (partialOverlaps k I S).card)
+constructor:
+  FunctionFieldLRC.Quadratic.LinearRange.CompressedObstruction.mk.{u_1} {F : Type u_1} [Field F] [Fintype F] {k D : ℕ}
+    {S : Finset (Polynomial F)} (original : Obstruction k D S) (order : 2 ≤ k)
+    (capture :
+      ∃ v,
+        v.length ≤ 2 * k ∧
+          (∀ f ∈ v, f ∈ S) ∧
+            S.card ≤ 1000 * (excluded (2048 * k) S v).card ∧
+              (S.card - (excluded (4097 * k) S v).card) * (Fintype.card F - 1) ≤ 6000 * S.card)
+    (model : ∃ d ≤ 200000000000 * k ^ 3, d ≤ Fintype.card F ^ 3 ∧ RegularModel k (2048 * k + 1) d S)
+    (core :
+      ∃ I,
+        DenseCore k S I ∧
+          (Module.finrank F ↥(shifts k I) + 3 ≤ Fintype.card F + k →
+            Fintype.card F ≤ 181 + (partialOverlaps k I S).card)) :
+    CompressedObstruction k D S
+FunctionFieldLRC.Quadratic.LinearRange.linear_window_capture.{u_1} {F : Type u_1} [Field F] {D k : ℕ}
+  {S : Finset (Polynomial F)} [Fintype F] (hk : 2 ≤ k) (hc : IsCoveringFamily D k S)
+  (hN : S.card ≤ projectiveThreshold (Fintype.card F) k) (hq : 6 ^ 16 ≤ Fintype.card F)
+  (hlin : 50000 * k ≤ Fintype.card F) :
+  ∃ v, v.length ≤ 2 * k ∧ (∀ f ∈ v, f ∈ S) ∧ S.card ≤ 1000 * (excluded (2048 * k) S v).card
+FunctionFieldLRC.Quadratic.LinearRange.second_model.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k : ℕ}
+  {S : Finset (Polynomial F)} {v : List (Polynomial F)} (hk : 2 ≤ k) (hc : IsCoveringFamily D k S)
+  (hN : S.card ≤ projectiveThreshold (Fintype.card F) k) (hq : 50000 * k ≤ Fintype.card F) (hv : ∀ f ∈ v, f ∈ S)
+  (hlen : v.length ≤ 2 * k + 1) (hsize : S.card ≤ 1000 * (excluded (2048 * k) S v).card) :
+  ∃ d ≤ 200000000000 * k ^ 3, Model k (2048 * k + 1) d 32 S
+FunctionFieldLRC.Quadratic.LinearRange.cubic_model.{u_1} {F : Type u_1} [Field F] {D k : ℕ} {S : Finset (Polynomial F)}
+  [Fintype F] (hk : 2 ≤ k) (hc : IsCoveringFamily D k S) (hN : S.card ≤ projectiveThreshold (Fintype.card F) k)
+  (hq : 6 ^ 16 ≤ Fintype.card F) (hlin : 50000 * k ≤ Fintype.card F) :
+  ∃ d ≤ 200000000000 * k ^ 3, d ≤ Fintype.card F ^ 3 ∧ RegularModel k (2048 * k + 1) d S
+FunctionFieldLRC.Quadratic.LinearRange.almost_q_intersections.{u_1} {F : Type u_1} [Field F] {D k : ℕ}
+  {S I : Finset (Polynomial F)} [Fintype F] (hk : 2 ≤ k) (hc : IsCoveringFamily D k S)
+  (hN : S.card < projectiveThreshold (Fintype.card F) k) (hq : 100000 ≤ Fintype.card F) (hkq : k ≤ Fintype.card F + 1)
+  (hI : I ⊆ S) (hl : (S.card - I.card) * (Fintype.card F - 1) ≤ 180 * S.card)
+  (hr : Module.finrank F ↥(shifts k I) + 3 ≤ Fintype.card F + k) : Fintype.card F ≤ 181 + (partialOverlaps k I S).card
+FunctionFieldLRC.Quadratic.LinearRange.near_full_partial_count.{u_1} {F : Type u_1} [Field F] {D k : ℕ}
+  {S : Finset (Polynomial F)} [Fintype F] (hk : 2 ≤ k) (hc : IsCoveringFamily D k S)
+  (hN : S.card < projectiveThreshold (Fintype.card F) k) (hq : 6 ^ 16 ≤ Fintype.card F)
+  (hlin : 50000 * k ≤ Fintype.card F) (hwide : 200000000000 * k ^ 3 + 3 ≤ Fintype.card F) :
+  ∃ I, DenseCore k S I ∧ Fintype.card F ≤ 181 + (partialOverlaps k I S).card
+FunctionFieldLRC.Quadratic.LinearRange.lower_of_missing_core.{u_1} {F : Type u_1} [Field F] {k : ℕ}
+  {S : Finset (Polynomial F)} [Fintype F] (hk : 2 ≤ k) (hc : NormCover (Fintype.card F) k S)
+  (hq : 6 ^ 16 ≤ Fintype.card F) (hlin : 50000 * k ≤ Fintype.card F)
+  (h :
+    ∀ (I : Finset (Polynomial F)),
+      DenseCore k S I →
+        Module.finrank F ↥(shifts k I) + 3 ≤ Fintype.card F + k ∧ 181 + (partialOverlaps k I S).card < Fintype.card F) :
+  projectiveThreshold (Fintype.card F) k ≤ S.card
+FunctionFieldLRC.Quadratic.LinearRange.compress_obstruction.{u_1} {F : Type u_1} [Field F] [Fintype F] {k D : ℕ}
+  {S : Finset (Polynomial F)} (hk : 2 ≤ k) (ho : Obstruction k D S) (hq : 6 ^ 16 ≤ Fintype.card F)
+  (hlin : 50000 * k ≤ Fintype.card F) : CompressedObstruction k D S
+FunctionFieldLRC.Quadratic.LinearRange.equality_iff_no_compressed_obstruction.{u_2} {k : ℕ} (F : Type u_2) [Field F]
+  [Fintype F] (hk : 1 ≤ k) (hq : 6 ^ 16 ≤ Fintype.card F) (hlin : 50000 * k ≤ Fintype.card F) :
+  coveringNumber F k = projectiveThreshold (Fintype.card F) k ↔ ¬∃ D S, CompressedObstruction k D S
+FunctionFieldLRC.Quadratic.LinearRange.linear_iff_no_compressed_obstruction.{u} :
+  LinearThreshold ↔
+    ∃ C,
+      50000 ≤ C ∧
+        ∀ (F : Type u) [inst : Field F] [inst_1 : Fintype F] (k : ℕ),
+          1 ≤ k → 6 ^ 16 ≤ Fintype.card F → C * k ≤ Fintype.card F → ¬∃ D S, CompressedObstruction k D S
+'FunctionFieldLRC.Quadratic.LinearRange.rational_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.positive_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.neighbour_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.neighbour_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.block_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.packed_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.seed_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.coarse_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.Model.regularize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.Preserves.lift_excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.Preserves.rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.prime_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.weight_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.weight_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.RegularModel.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.weight_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.sum_divisors_le_euler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.degree_fibre_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.slope_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.thinP_weighted_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.trim_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.trim_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.weighted_path_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.weighted_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.linear_window_capture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.second_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.cubic_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.almost_q_intersections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.near_full_partial_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.lower_of_missing_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.compress_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.equality_iff_no_compressed_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.linear_iff_no_compressed_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def FunctionFieldLRC.Quadratic.LinearRange.ModelBad.{u} : ℕ → ℕ → ℕ → Prop :=
+fun q k d => ∃ F x x_1, Fintype.card F = q ∧ ∃ D S, CompressedObstruction k D S ∧ RegularModel k (2048 * k + 1) d S
+FunctionFieldLRC.Quadratic.LinearRange.sharp_model.{u_1} {F : Type u_1} [Field F] {D k : ℕ} {S : Finset (Polynomial F)}
+  [Fintype F] (hk : 2 ≤ k) (hc : IsCoveringFamily D k S) (hN : S.card ≤ projectiveThreshold (Fintype.card F) k)
+  (hq : 6 ^ 16 ≤ Fintype.card F) (hlin : 100000000 * k ≤ Fintype.card F) :
+  ∃ d ≤ 2000000 * k ^ 2, Model k (2048 * k + 1) d 32 S
+FunctionFieldLRC.Quadratic.LinearRange.quadratic_model.{u_1} {F : Type u_1} [Field F] {D k : ℕ}
+  {S : Finset (Polynomial F)} [Fintype F] (hk : 2 ≤ k) (hc : IsCoveringFamily D k S)
+  (hN : S.card ≤ projectiveThreshold (Fintype.card F) k) (hq : 6 ^ 16 ≤ Fintype.card F)
+  (hlin : 100000000 * k ≤ Fintype.card F) : ∃ d ≤ 2000000 * k ^ 2, RegularModel k (2048 * k + 1) d S
+FunctionFieldLRC.Quadratic.LinearRange.quadratic_partial_count.{u_1} {F : Type u_1} [Field F] [Fintype F] {k D : ℕ}
+  {S : Finset (Polynomial F)} (hk : 2 ≤ k) (hc : IsCoveringFamily D k S)
+  (hN : S.card < projectiveThreshold (Fintype.card F) k) (hq : 6 ^ 16 ≤ Fintype.card F)
+  (hlin : 100000000 * k ≤ Fintype.card F) (hw : 2000000 * k ^ 2 + 3 ≤ Fintype.card F) :
+  ∃ I ⊆ S,
+    (S.card - I.card) * (Fintype.card F - 1) ≤ 180 * S.card ∧
+      Module.finrank F ↥(shifts k I) ≤ 2000000 * k ^ 2 + k ∧ Fintype.card F ≤ 181 + (partialOverlaps k I S).card
+FunctionFieldLRC.Quadratic.LinearRange.model_bad_at_every_scale.{u} (h : ¬LinearThreshold) (n : ℕ) :
+  ∃ q k d, 2 ≤ k ∧ (n + 1) * k ≤ q ∧ d ≤ 2000000 * k ^ 2 ∧ ModelBad q k d
+FunctionFieldLRC.Quadratic.LinearRange.ratio_degree_zero {q k d : ℕ → ℕ} (hd : ∀ (n : ℕ), d n ≤ 2000000 * k n ^ 2)
+  (hk : Filter.Tendsto (fun n => ↑(k n) / ↑(q n)) Filter.atTop (nhds 0)) :
+  Filter.Tendsto (fun n => ↑(d n) / ↑(q n) ^ 2) Filter.atTop (nhds 0)
+FunctionFieldLRC.Quadratic.LinearRange.linear_iff_no_quadratic_model_sequence.{u} :
+  LinearThreshold ↔
+    ¬∃ q k d,
+        (∀ (n : ℕ), 2 ≤ k n ∧ d n ≤ 2000000 * k n ^ 2 ∧ ModelBad (q n) (k n) (d n)) ∧
+          Filter.Tendsto q Filter.atTop Filter.atTop ∧
+            Filter.Tendsto (fun n => ↑(k n) / ↑(q n)) Filter.atTop (nhds 0) ∧
+              Filter.Tendsto (fun n => ↑(d n) / ↑(q n) ^ 2) Filter.atTop (nhds 0)
+'FunctionFieldLRC.Quadratic.LinearRange.cheap_pair_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.many_cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.cheap_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.cheap_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.mixed_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.primeWitness_mem_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.primeWitness_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.prime_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.mixed_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.mixed_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.label_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.label_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.label_clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.label_primitive_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.sharp_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.single_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.sharp_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.quadratic_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.quadratic_partial_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.model_bad_at_every_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.ratio_degree_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.linear_iff_no_quadratic_model_sequence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+structure FunctionFieldLRC.Quadratic.LinearRange.Screened.{u_1} {F : Type u_1} [Field F] [Fintype F] (D k N : ℕ)
+  (S : Finset (Polynomial F)) : Prop
+number of parameters: 7
+fields:
+  FunctionFieldLRC.Quadratic.LinearRange.Screened.near : NearCover D k N 180 S
+  FunctionFieldLRC.Quadratic.LinearRange.Screened.rare : ∀ (Q : Polynomial F),
+      Q ≠ 0 → ∀ (s : ℕ), 0 < Q.natDegree + s → (homogeneousFibre D S Q s).card * (Fintype.card F - 1) ≤ 148 * N
+  FunctionFieldLRC.Quadratic.LinearRange.Screened.distinct : Separated S
+  FunctionFieldLRC.Quadratic.LinearRange.Screened.balls : ∀ f ∈ S,
+      Fintype.card F / 1000 * {g ∈ S | pairHeight f g ≤ 2048 * k}.card < N
+  FunctionFieldLRC.Quadratic.LinearRange.Screened.quadratic : ∀ (R : Polynomial F),
+      Irreducible R →
+        R.natDegree = 2 → ↑(homogeneousFibre D S R 0).card / ↑(Fintype.card F) ^ k ≤ 101 / 100 / ↑(Fintype.card F)
+  FunctionFieldLRC.Quadratic.LinearRange.Screened.edges : 2 * S.card ^ 2 ≤ 5 * {z ∈ S ×ˢ S | cleanEdge D k z.1 z.2}.card
+  FunctionFieldLRC.Quadratic.LinearRange.Screened.core : ∃ C ⊆ S,
+      C.Nonempty ∧ ∀ x ∈ C, S.card ≤ 10 * (Finset.filter (cleanEdge D k x) C).card
+constructor:
+  FunctionFieldLRC.Quadratic.LinearRange.Screened.mk.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k N : ℕ}
+    {S : Finset (Polynomial F)} (near : NearCover D k N 180 S)
+    (rare :
+      ∀ (Q : Polynomial F),
+        Q ≠ 0 → ∀ (s : ℕ), 0 < Q.natDegree + s → (homogeneousFibre D S Q s).card * (Fintype.card F - 1) ≤ 148 * N)
+    (distinct : Separated S) (balls : ∀ f ∈ S, Fintype.card F / 1000 * {g ∈ S | pairHeight f g ≤ 2048 * k}.card < N)
+    (quadratic :
+      ∀ (R : Polynomial F),
+        Irreducible R →
+          R.natDegree = 2 → ↑(homogeneousFibre D S R 0).card / ↑(Fintype.card F) ^ k ≤ 101 / 100 / ↑(Fintype.card F))
+    (edges : 2 * S.card ^ 2 ≤ 5 * {z ∈ S ×ˢ S | cleanEdge D k z.1 z.2}.card)
+    (core : ∃ C ⊆ S, C.Nonempty ∧ ∀ x ∈ C, S.card ≤ 10 * (Finset.filter (cleanEdge D k x) C).card) : Screened D k N S
+structure FunctionFieldLRC.Quadratic.LinearRange.DescentData.{u_1} {F : Type u_1} [Field F] [Fintype F] (k D d : ℕ)
+  (S : Finset (Polynomial F)) : Prop
+number of parameters: 7
+fields:
+  FunctionFieldLRC.Quadratic.LinearRange.DescentData.original : Obstruction k D S
+  FunctionFieldLRC.Quadratic.LinearRange.DescentData.order : 2 ≤ k
+  FunctionFieldLRC.Quadratic.LinearRange.DescentData.lower : 2048 * k < d
+  FunctionFieldLRC.Quadratic.LinearRange.DescentData.upper : d ≤ 2000000 * k ^ 2
+  FunctionFieldLRC.Quadratic.LinearRange.DescentData.regular : RegularModel k (2048 * k + 1) d S
+  FunctionFieldLRC.Quadratic.LinearRange.DescentData.image : ∃ I τ,
+      I ⊆ S ∧ Set.InjOn τ ↑I ∧ Preserves (2048 * k + 1) I τ ∧ Screened d k S.card (Finset.image τ I)
+constructor:
+  FunctionFieldLRC.Quadratic.LinearRange.DescentData.mk.{u_1} {F : Type u_1} [Field F] [Fintype F] {k D d : ℕ}
+    {S : Finset (Polynomial F)} (original : Obstruction k D S) (order : 2 ≤ k) (lower : 2048 * k < d)
+    (upper : d ≤ 2000000 * k ^ 2) (regular : RegularModel k (2048 * k + 1) d S)
+    (image : ∃ I τ, I ⊆ S ∧ Set.InjOn τ ↑I ∧ Preserves (2048 * k + 1) I τ ∧ Screened d k S.card (Finset.image τ I)) :
+    DescentData k D d S
+def FunctionFieldLRC.Quadratic.LinearRange.DescentStep.{u} : ℕ → Prop :=
+fun C =>
+  ∀ (F : Type u) [inst : Field F] [inst_1 : Fintype F] (k D d : ℕ) (S : Finset (Polynomial F)),
+    10 ^ 40 ≤ Fintype.card F →
+      8200000000 * k ≤ Fintype.card F →
+        4 * C * C * k ≤ Fintype.card F →
+          DescentData k D d S →
+            Fintype.card F ≤ C * d ∧
+              ∃ e,
+                RegularModel k (2048 * k + 1) e S ∧
+                  e * Fintype.card F ^ 2 ≤ C * (k * Fintype.card F ^ 2 + k ^ 2 * Fintype.card F + k ^ 2 * d)
+FunctionFieldLRC.Quadratic.LinearRange.principal_projection.{u_1} {F : Type u_1} [Field F] {m d k : ℕ}
+  {S : Finset (Polynomial F)} {M : Polynomial F} [Fintype F] (hk : 1 ≤ k) (hc : IsCoveringFamily (m + d) k S)
+  (hM : M ≠ 0) (hm : M.natDegree ≤ m) (hq : 1000000 * (d + 2 * k + 1) ≤ Fintype.card F)
+  (hcore : (S.card - (homogeneousFibre (m + d) S M (m - M.natDegree)).card) * (Fintype.card F - 1) ≤ 16 * S.card) :
+  projectiveThreshold (Fintype.card F) k ≤ S.card
+FunctionFieldLRC.Quadratic.LinearRange.lower_of_dense_ball.{u_1} {F : Type u_1} [Field F] {D k : ℕ}
+  {S : Finset (Polynomial F)} [Fintype F] {C r : ℕ} {f : Polynomial F} (hk : 1 ≤ k) (hc : IsCoveringFamily D k S)
+  (hC : 0 < C) (hq : 1000 * C ≤ Fintype.card F) (hw : 1000000 * (4 * r + 2 * k + 1) ≤ Fintype.card F) (hf : f ≠ 0)
+  (hball : S.card ≤ C * {g ∈ S | pairHeight f g ≤ r}.card) : projectiveThreshold (Fintype.card F) k ≤ S.card
+FunctionFieldLRC.Quadratic.LinearRange.sparse_ball.{u_1} {F : Type u_1} [Field F] {D k : ℕ} {S : Finset (Polynomial F)}
+  [Fintype F] {r : ℕ} {f : Polynomial F} (hk : 1 ≤ k) (hc : IsCoveringFamily D k S)
+  (hN : S.card < projectiveThreshold (Fintype.card F) k) (hw : 1000000 * (4 * r + 2 * k + 1) ≤ Fintype.card F)
+  (hf : f ≠ 0) : Fintype.card F / 1000 * {g ∈ S | pairHeight f g ≤ r}.card < S.card
+FunctionFieldLRC.Quadratic.LinearRange.quadratic_frequency.{u_1} {F : Type u_1} [Field F] {D : ℕ}
+  {S : Finset (Polynomial F)} [Fintype F] {N r : ℕ} {R : Polynomial F} (h : NearCover D (r + 2) N 180 S)
+  (hq : 10 ^ 40 ≤ Fintype.card F) (hn : Fintype.card F ^ (r + 2) ≤ N)
+  (hN : N ≤ projectiveThreshold (Fintype.card F) (r + 2)) (hD : D ≤ Fintype.card F ^ 2)
+  (hr :
+    ∀ (Q : Polynomial F),
+      Q ≠ 0 → ∀ (s : ℕ), 0 < Q.natDegree + s → (homogeneousFibre D S Q s).card * (Fintype.card F - 1) ≤ 148 * N)
+  (hs : Separated S) (hb : ∀ f ∈ S, Fintype.card F / 1000 * {g ∈ S | pairHeight f g ≤ 3 * r}.card < N)
+  (hp : Irreducible R) (hR : R.natDegree = 2) :
+  ↑(homogeneousFibre D S R 0).card / ↑(Fintype.card F) ^ (r + 2) ≤ 101 / 100 / ↑(Fintype.card F)
+FunctionFieldLRC.Quadratic.LinearRange.screened_of_regular.{u_1} {F : Type u_1} [Field F] {D d k : ℕ}
+  {S : Finset (Polynomial F)} [Fintype F] (hk : 2 ≤ k) (hS : Obstruction k D S) (hq : 10 ^ 40 ≤ Fintype.card F)
+  (hlin : 8200000000 * k ≤ Fintype.card F) (hd : d ≤ 2000000 * k ^ 2) (hm : RegularModel k (2048 * k + 1) d S) :
+  ∃ I τ, I ⊆ S ∧ Set.InjOn τ ↑I ∧ Preserves (2048 * k + 1) I τ ∧ Screened d k S.card (Finset.image τ I)
+FunctionFieldLRC.Quadratic.LinearRange.exists_minimum_data.{u_1} {F : Type u_1} [Field F] [Fintype F] {k D : ℕ}
+  {S : Finset (Polynomial F)} (hk : 2 ≤ k) (hS : Obstruction k D S) (hq : 10 ^ 40 ≤ Fintype.card F)
+  (hlin : 8200000000 * k ≤ Fintype.card F) :
+  ∃ d, DescentData k D d S ∧ ∀ (e : ℕ), RegularModel k (2048 * k + 1) e S → d ≤ e
+FunctionFieldLRC.Quadratic.LinearRange.real_slope_of_descent.{u} {C : ℕ} (hC : 1 ≤ C) (h : DescentStep C) :
+  ∃ c,
+    0 < c ∧
+      ∀ (F : Type u) [inst : Field F] [inst_1 : Fintype F] (k : ℕ),
+        1 ≤ k → ↑k ≤ c * ↑(Fintype.card F) → coveringNumber F k = projectiveThreshold (Fintype.card F) k
+'FunctionFieldLRC.Quadratic.LinearRange.project_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.project_single_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.project_miss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.project_collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.project_good_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.lit_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.project_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.project_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.project_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.project_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.strict_small_singletons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.Preserves.pull_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.Preserves.sparse_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.regular_degree_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.project_blocking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.project_blocking_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.sieve_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.sieve_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.frequency_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.frequency_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.clean_cov_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.sieve_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.sieve_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.frequency_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.frequencyMap_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.frequency_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.joint_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.frequency_concentration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.frequency_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.frequency_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.frequency_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.frequency_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.many_clean_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.minimal_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.descent_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.linear_of_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.principal_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.lower_of_dense_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.sparse_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.quadratic_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.screened_of_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.exists_minimum_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldLRC.Quadratic.LinearRange.real_slope_of_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.uniform_secants.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k : ℕ}
+  {S : Finset (Polynomial F)} (hk : 1 ≤ k) (hc : IsCoveringFamily D k S)
+  (hN : S.card < projectiveThreshold (Fintype.card F) k) (hlin : 11000000 * k ≤ Fintype.card F) (z : Polynomial F)
+  (hz : z ≠ 0) (hdz : z.natDegree ≤ D) (hext : ¬∃ f ∈ S, ∃ c, z = c • f) :
+  Fintype.card F * (secants z S).card ≤ 10000 * S.card
+'FunctionFieldLRC.Quadratic.LinearRange.uniform_secants' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.secant_bad.{u_1} {F : Type u_1} [Field F] [Fintype F] {S : Finset (Polynomial F)}
+  {f g : Polynomial F} {D L : ℕ} (hm : ∀ p ∈ S, p.Monic) (hf : f ∈ S) (hg : g ∈ S) (hfg : f ≠ g) (hL : 10 ^ 48 ≤ L)
+  (hbound :
+    ∀ (z : Polynomial F),
+      z ≠ 0 → z.natDegree ≤ D → (¬∃ f ∈ S, ∃ c, z = c • f) → Fintype.card F * (secants z S).card ≤ 10000 * S.card)
+  (hd : FamilyInDegree D S) : 10 ^ 30 * {x ∈ S | ratioBad L S x f g}.card ≤ S.card
+'FunctionFieldLRC.Quadratic.LinearRange.secant_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.star_close.{u_1} {F : Type u_1} [Field F] [Fintype F] {S : Finset (Polynomial F)}
+  {L M : ℕ} {C E : Finset (Polynomial F)} {o : Polynomial F} (hm : ∀ f ∈ S, f.Monic) (hL : 10 ^ 48 ≤ L)
+  (hM : 32 * L ≤ M) (hC : C ⊆ S) (hn : S.card ≤ 200 * C.card)
+  (ht : ∀ f ∈ C, M ≤ 2 * (slopes S o f).card ∧ (slopes S o f).card ≤ 2 * M) (hE : 10 ^ 15 * E.card ≤ S.card)
+  (he : ∀ f ∈ S, 2 * L ≤ (slopes S o f).card → f ∉ C → f ∈ E)
+  (hb : 10 ^ 20 * {z ∈ S ×ˢ S | triBad (ratioBad L S) o z.1 z.2}.card ≤ S.card ^ 2) :
+  M * C.card ≤ 2 * (LinearRange.star S C o).card ∧
+    10000 * {z ∈ LinearRange.star S C o ×ˢ LinearRange.star S C o | z.1 - z.2 ∉ LinearRange.star S C o}.card ≤
+      (LinearRange.star S C o).card ^ 2
+'FunctionFieldLRC.Quadratic.LinearRange.star_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.secant_block.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k : ℕ}
+  {S A B : Finset (Polynomial F)} (hS : S ⊆ standardCover F D) (hA : ∀ a ∈ A, ∃ f ∈ S, ∃ c, c ≠ 0 ∧ a = c • f)
+  (hclose : ∀ z ∈ B, A.card ≤ 2 * {y ∈ A | y - z ∈ A}.card) (hsub : ∀ x ∈ B, ∀ y ∈ B, x - y ∈ B)
+  (hsize : A.card ≤ 2 * B.card) (hn : Fintype.card F ^ k ≤ S.card) (hbig : 30000 * S.card < A.card)
+  (hsec :
+    ∀ (z : Polynomial F),
+      z ≠ 0 → z.natDegree ≤ D → (¬∃ f ∈ S, ∃ c, z = c • f) → Fintype.card F * (secants z S).card ≤ 10000 * S.card) :
+  projectiveThreshold (Fintype.card F) k ≤ S.card
+'FunctionFieldLRC.Quadratic.LinearRange.secant_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.short_lines.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k : ℕ}
+  {S : Finset (Polynomial F)} {L : ℕ} (hS : Obstruction k D S) (hk : 2 ≤ k) (hq : 10 ^ 40 ≤ Fintype.card F)
+  (hlin : 11000000 * k ≤ Fintype.card F) (hL : 10 ^ 48 ≤ L) :
+  40 * {z ∈ S ×ˢ S | 32 * L ≤ (slopes S z.1 z.2).card}.card < S.card ^ 2
+'FunctionFieldLRC.Quadratic.LinearRange.short_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.short_lines_any.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k : ℕ}
+  {S : Finset (Polynomial F)} {L R : ℕ} (hr : 1 ≤ R) (hS : Obstruction k D S) (hk : 2 ≤ k)
+  (hq : 10 ^ 40 * R ^ 4 ≤ Fintype.card F) (hlin : 11000000 * k ≤ Fintype.card F) (hL : 10 ^ 48 * R ^ 4 ≤ L) :
+  40 * R * {z ∈ S ×ˢ S | 32 * L ≤ (slopes S z.1 z.2).card}.card < S.card ^ 2
+'FunctionFieldLRC.Quadratic.LinearRange.short_lines_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.short_lines_epsilon.{u} (ε : ℝ) (hε : 0 < ε) :
+  ∃ K q₀,
+    ∀ (F : Type u) [inst : Field F] [inst_1 : Fintype F] (k D : ℕ) (S : Finset (Polynomial F)),
+      Obstruction k D S →
+        2 ≤ k → q₀ ≤ Fintype.card F → 11000000 * k ≤ Fintype.card F → ↑(longPairs S K).card < ε * ↑S.card ^ 2
+'FunctionFieldLRC.Quadratic.LinearRange.short_lines_epsilon' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.screened_short.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k : ℕ}
+  {S : Finset (Polynomial F)} {d L : ℕ} (h : DescentData k D d S) (hq : 10 ^ 40 ≤ Fintype.card F)
+  (hlin : 8200000000 * k ≤ Fintype.card F) (hL : 10 ^ 48 ≤ L) :
+  ∃ I τ,
+    I ⊆ S ∧
+      Set.InjOn τ ↑I ∧
+        Preserves (2048 * k + 1) I τ ∧
+          Screened d k S.card (Finset.image τ I) ∧
+            shortEdges L d k (Finset.image τ I) ∧ shortCore L d k (Finset.image τ I)
+'FunctionFieldLRC.Quadratic.LinearRange.screened_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_energy.{u_1, u_2} {α : Type u_1} {β : Type u_2} (C : Finset α)
+  (R : Finset β) (E : α → β → Prop) [(x : α) → (r : β) → Decidable (E x r)] {n : ℕ} (hn : 0 < n)
+  (hc : n ≤ 10 * C.card) :
+  ∃ ν,
+    (∀ (x : α), 0 ≤ ν x) ∧
+      ∑ x ∈ C, ν x = 1 ∧
+        (∀ x ∈ C, ν x * ↑n ≤ 10000) ∧
+          have p := markProb C E ν;
+          have S := ∑ r ∈ R, p r ^ 2;
+          have m := markMean R E p;
+          10000 * {x ∈ C | m x < S}.card ≤ n ∧ (∑ r ∈ R, p r) ^ 2 ≤ ↑R.card * S
+'FunctionFieldLRC.Quadratic.LinearRange.mark_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.rough_gauss.{u_2} (F : Type u_2) [Field F] [Fintype F] {j : ℕ} (hj : 1 ≤ j) :
+  ∑ d ∈ j.divisors, d * (roughPrimes F d).card = Fintype.card F ^ j
+'FunctionFieldLRC.Quadratic.LinearRange.rough_gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.rough_prime_error.{u_1} {F : Type u_1} [Field F] [Fintype F] {j : ℕ} (hj : 2 ≤ j)
+  (hq : 4 ≤ Fintype.card F) : Fintype.card F ^ j - j * (roughPrimes F j).card ≤ 2 * Fintype.card F ^ (j / 2)
+'FunctionFieldLRC.Quadratic.LinearRange.rough_prime_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.kakeya_box.{u_1, u_2} {F : Type u_1} {I : Type u_2} [Field F] [Fintype F]
+  [Fintype I] {d m : ℕ} {v : I → Fin d → F} (hv : Function.Injective v) (hm : 1 ≤ m) :
+  ∃ E,
+    (∀ e ∈ E, ∀ (i : Fin d), e i < m) ∧
+      (LinearIndependent F fun e i => kakMon (v i) ↑e) ∧ Fintype.card I ≤ (Fintype.card F / m + 1) ^ d * E.card
+'FunctionFieldLRC.Quadratic.LinearRange.kakeya_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.kakeya_lift.{u_1, u_2} {F : Type u_1} {I : Type u_2} [Field F] {d m t : ℕ}
+  {a v : I → Fin d → F} {Y : Finset (F × (Fin d → F))} {E : Finset (Fin d → ℕ)}
+  (hline : ∀ (i : I), ∃ R, t ≤ R.card ∧ ∀ r ∈ R, (r, fun j => a i j + r * v i j) ∈ Y)
+  (he : ∀ e ∈ E, ∀ (j : Fin d), e j < m) (hi : LinearIndependent F fun e i => kakMon (v i) ↑e) (ht : (d + 1) * m ≤ t)
+  (hm : 1 ≤ m) : E.card * m ≤ Y.card
+'FunctionFieldLRC.Quadratic.LinearRange.kakeya_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.kakeya_rich.{u_1, u_2} {F : Type u_1} {β : Type u_2} [Field F] {d : ℕ}
+  {L : Finset β} {v : β → Fin d → F} [Fintype F] (hd : d = 3 ∨ d = 4) (hv : Set.InjOn v ↑L)
+  (Y : Finset (F × (Fin d → F))) (a : β → Fin d → F) (t : ℕ) :
+  t ^ (d + 1) * {i ∈ L | t ≤ kakCount Y a v i}.card ≤ 10 ^ 10 * Fintype.card F ^ d * Y.card
+'FunctionFieldLRC.Quadratic.LinearRange.kakeya_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.kakeya_weighted.{u_1, u_2} {F : Type u_1} {β : Type u_2} [Field F] [Fintype F]
+  {d : ℕ} (Y : Finset (F × (Fin d → F))) (L : Finset β) (a v : β → Fin d → F) (p : β → ℝ) {m : ℝ} (hd : d = 3 ∨ d = 4)
+  (hv : Set.InjOn v ↑L) (hp : ∀ i ∈ L, 0 ≤ p i) (hm : 0 < m)
+  (hy : ∀ x ∈ Y, m ≤ ∑ i ∈ L, if x.2 = fun j => a i j + x.1 * v i j then p i else 0) :
+  (m * ↑Y.card) ^ d * m ≤ 10 ^ 20 * ↑(Fintype.card F) ^ d * (∑ i ∈ L, p i) ^ (d - 1) * ∑ i ∈ L, p i ^ 2
+'FunctionFieldLRC.Quadratic.LinearRange.kakeya_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_cell.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k J : ℕ}
+  {S U : Finset (Polynomial F)} {x g : Polynomial F} {t : ℝ} {H : Polynomial F → CoeffSpace F (D + k) → Prop}
+  {L : Polynomial F → Polynomial F → Prop} {j : ℕ} {c : Polynomial F} (hd : FamilyInDegree D S) (hx : x ∈ S)
+  (hg : g ∈ S) (hjk : 0 < J) (hj : J ≤ Fintype.card F) (ht : 1 ≤ t)
+  (hkern : ∀ u ∈ S, ∀ (w : CoeffSpace F (D + k)), H u w → InKernel D k u w ∧ InKernel D k g w ∧ 2 * k ≤ pairHeight u g)
+  (hsep : ∀ u ∈ S, ∀ v ∈ S, ∀ (w : CoeffSpace F (D + k)), H u w → H v w → pairHeight u v ≤ k → u = v) (hsub : U ⊆ S)
+  (hpos : ∀ u ∈ U, 0 < markEntry S J t H L x u) (hvld : ∀ u ∈ U, (edge k x g u).Valid k x g u)
+  (hs : ∀ u ∈ U, ∀ v ∈ U, (edge k x g u).A * (edge k x g v).B = (edge k x g u).B * (edge k x g v).A)
+  (hπ : ∀ u ∈ U, (edge k x g u).j = j ∧ (edge k x g u).C = c) :
+  ∑ u ∈ U, markEntry S J t H L x u ≤ ↑(Fintype.card F) / ↑(Fintype.card F) ^ j
+'FunctionFieldLRC.Quadratic.LinearRange.mark_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_slope.{u_1} {F : Type u_1} [Field F] {k J : ℕ} {S : Finset (Polynomial F)}
+  {P : Polynomial F → Polynomial F → Polynomial F → ℝ} {b : ℝ} [Fintype F] (hb : 2 ≤ b)
+  (hpow : b ^ 64 = ↑(Fintype.card F)) (hJ : 128 ≤ J) (hsup : EdgeSupport S P k)
+  (hw : ∀ x ∈ S, ∀ g ∈ S, ∀ u ∈ S, 0 < P x g u → J ≤ (edge k x g u).j ∧ u ≠ 0 ∧ primeWeight (b ^ 4) u ≤ 1)
+  (hcap :
+    ∀ x ∈ S,
+      ∀ g ∈ S,
+        ∀ U ⊆ S,
+          (∀ u ∈ U, 0 < P x g u) →
+            (∀ u ∈ U, ∀ v ∈ U, (edge k x g u).A * (edge k x g v).B = (edge k x g u).B * (edge k x g v).A) →
+              ∀ (j : ℕ) (C : Polynomial F),
+                (∀ u ∈ U, (edge k x g u).j = j ∧ (edge k x g u).C = C) →
+                  ∑ u ∈ U, P x g u ≤ ↑(Fintype.card F) / ↑(Fintype.card F) ^ j) :
+  WeightedSlopeBound S P k b (b ^ J)⁻¹
+'FunctionFieldLRC.Quadratic.LinearRange.mark_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_density.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k J : ℕ}
+  {S : Finset (Polynomial F)} {H : Polynomial F → CoeffSpace F (D + k) → Prop} {L : Polynomial F → Polynomial F → Prop}
+  {B : ℝ} {A : ℕ} (hj : 0 < J) (hB : 1 ≤ B) (hA : 16 * B ^ 4 ≤ ↑A)
+  (hr : A * J * (Fintype.card F + D) ≤ Fintype.card F ^ 2)
+  (hl : ↑S.card ≤ B * (markWeight (Fintype.card F) D k J * ∑ x ∈ S, MarkRow.mass (fun x => 1) (H x)))
+  (hm :
+    (markWeight (Fintype.card F) D k J * MarkRow.mass (fun x => 1) fun w => 0 < MarkRow.R S H w) ≤
+      B * ↑J / ↑(Fintype.card F) * ↑S.card)
+  (hp : markWeight (Fintype.card F) D k J * pairWaste S H L ≤ B * (1 + ↑D / ↑(Fintype.card F)) * ↑S.card) :
+  ↑S.card ≤ 2 * B * ∑ x ∈ S, ∑ y ∈ S, markEntry S J (markCut B D (Fintype.card F)) H L x y
+'FunctionFieldLRC.Quadratic.LinearRange.mark_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.descent_weighted.{u_1} {F : Type u_1} [Field F] {q A k d l J : ℕ}
+  {S : Finset (Polynomial F)} {P : Polynomial F → Polynomial F → Polynomial F → ℝ} {b : ℝ} (hk : 2 ≤ k) (hJ : 1 ≤ J)
+  (hJk : J ≤ k) (hl : 128 * k ≤ l * J) (hl' : l ≤ 129 * k) (hq : 10 ^ 10 ≤ q) (hkq : k ≤ q) (ha : 1 ≤ A)
+  (haq : (8 * A) ^ 516 ≤ q) (hS : FamilyInDegree d S) (hn : 0 < S.card) (hnq : S.card ≤ 2 * q ^ k) (hbase : 1 ≤ b)
+  (hb : b ^ 64 = ↑q) (h0 : ∀ x ∈ S, ∀ g ∈ S, ∀ u ∈ S, 0 ≤ P x g u) (h1 : ∀ x ∈ S, ∀ g ∈ S, ∑ u ∈ S, P x g u ≤ 1)
+  (hsym : ∀ x ∈ S, ∀ g ∈ S, ∀ u ∈ S, P x g u = P u g x) (hm : 1 / ↑A * ↑S.card ^ 2 ≤ ∑ x ∈ S, ∑ g ∈ S, ∑ u ∈ S, P x g u)
+  (hsup : EdgeSupport S P k) (hslope : WeightedSlopeBound S P k b (b ^ J)⁻¹) :
+  ∃ v, v.length ≤ l ∧ (∀ f ∈ v, f ∈ S) ∧ 1 / ↑A * ↑S.card ≤ 8 * ↑(excluded (2048 * k) S v).card
+'FunctionFieldLRC.Quadratic.LinearRange.descent_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.descent_lift.{u_1} {F : Type u_1} [Field F] [Fintype F] {D d k A : ℕ}
+  {S I : Finset (Polynomial F)} {τ : Polynomial F → Polynomial F} (ho : Obstruction k D S) (hk : 2 ≤ k) (hI : I ⊆ S)
+  (hi : Set.InjOn τ ↑I) (hp : Preserves (2048 * k + 1) I τ) (hs : Screened d k S.card (Finset.image τ I)) (hA : 1 ≤ A)
+  (hq : 10 ^ 10 * A * k ≤ Fintype.card F) (v : List (Polynomial F)) (hv : ∀ f ∈ v, f ∈ Finset.image τ I)
+  (hm : 1 / ↑A * ↑(Finset.image τ I).card ≤ 8 * ↑(excluded (2048 * k) (Finset.image τ I) v).card) :
+  ∃ e ≤ 10000000 * (v.length + 1) * k, RegularModel k (2048 * k + 1) e S
+'FunctionFieldLRC.Quadratic.LinearRange.descent_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.descent_cost {A q k d J : ℕ} (hA : 1 ≤ A) (hk : 2 ≤ k) (_hq : 1 ≤ q) (hJ : 1 ≤ J)
+  (hJk : J ≤ k) (halt : J = k ∨ q ^ 2 ≤ A * J * (q + d)) :
+  ∃ l,
+    1 ≤ l ∧
+      128 * k ≤ l * J ∧
+        l ≤ 129 * k ∧ ∀ e ≤ 10000000 * (l + 1) * k, e * q ^ 2 ≤ 10 ^ 11 * A * (k * q ^ 2 + k ^ 2 * q + k ^ 2 * d)
+'FunctionFieldLRC.Quadratic.LinearRange.descent_cost' depends on axioms: [propext, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.Kernel.scale_lt.{u_1} {F : Type u_1} [Field F] {A k J : ℕ}
+  {S : Finset (Polynomial F)} {b : ℝ} {P : Polynomial F → Polynomial F → Polynomial F → ℝ} (h : Kernel A k J S b P)
+  (ha : 1 ≤ A) (hn : 0 < S.card) : J < k
+'FunctionFieldLRC.Quadratic.LinearRange.Kernel.scale_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.descent_of_kernel.{u} {A : ℕ} (ha : 1 ≤ A) (h : KernelStep A) :
+  DescentStep (kernelCost A)
+'FunctionFieldLRC.Quadratic.LinearRange.descent_of_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.kernel_of_marks.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k J : ℕ}
+  {S : Finset (Polynomial F)} {B b : ℝ} {A : ℕ} {G : Finset (Polynomial F)}
+  {H : Polynomial F → Polynomial F → CoeffSpace F (D + k) → Prop}
+  {L : Polynomial F → Polynomial F → Polynomial F → Prop} (hB : 1 ≤ B) (hA : 16 * B ^ 4 ≤ ↑A) (hj : 2 ≤ J)
+  (hjq : J ≤ Fintype.card F) (hbig : 128 ≤ J ∨ J = k) (hr : A * J * (Fintype.card F + D) ≤ Fintype.card F ^ 2)
+  (hb : 2 ≤ b) (hbq : b ^ 64 = ↑(Fintype.card F)) (hd : FamilyInDegree D S) (hm : Marks B b D k J S G H L) :
+  ∃ P, Kernel A k J S b P
+'FunctionFieldLRC.Quadratic.LinearRange.kernel_of_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.kernel_step_of_marking.{u} {A : ℕ} (hA : 1 ≤ A) (h : MarkingStep A) :
+  KernelStep A
+'FunctionFieldLRC.Quadratic.LinearRange.kernel_step_of_marking' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.slope_of_marking.{u} {A : ℕ} (hA : 1 ≤ A) (h : MarkingStep A) :
+  ∃ c,
+    0 < c ∧
+      ∀ (F : Type u) [inst : Field F] [inst_1 : Fintype F] (k : ℕ),
+        1 ≤ k → ↑k ≤ c * ↑(Fintype.card F) → coveringNumber F k = projectiveThreshold (Fintype.card F) k
+'FunctionFieldLRC.Quadratic.LinearRange.slope_of_marking' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.rough_recurrence.{u_2} (F : Type u_2) [Field F] [Fintype F] {J : ℕ} (hJ : 2 ≤ J)
+  (r : ℕ) :
+  r * (roughLayer F J r).card =
+    ∑ h ∈ Finset.Icc J r, (∑ d ∈ h.divisors with J ≤ d, d * (roughPrimes F d).card) * (roughLayer F J (r - h)).card
+'FunctionFieldLRC.Quadratic.LinearRange.rough_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.roughLayer_card_bounds.{u_2} {J r : ℕ} (F : Type u_2) [Field F] [Fintype F]
+  (hJ : 2 ≤ J) (hq : 16 ≤ Fintype.card F) (hr : J ≤ r) :
+  Fintype.card F ^ r ≤ 4 * J * (roughLayer F J r).card ∧ J * (roughLayer F J r).card ≤ Fintype.card F ^ r
+'FunctionFieldLRC.Quadratic.LinearRange.roughLayer_card_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.cleanLayer_large.{u_1} {F : Type u_1} [Field F] [Fintype F] {G : Polynomial F}
+  {r : ℕ} (hG : G ≠ 0) (hd : G.natDegree ≤ 2 * Fintype.card F) (hr : 2 ≤ r) (hrq : r ≤ Fintype.card F)
+  (hq : 64 ≤ Fintype.card F) : Fintype.card F ^ r ≤ 16 * (cleanLayer G r).card
+'FunctionFieldLRC.Quadratic.LinearRange.cleanLayer_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.rough_rank.{u_1} {F : Type u_1} [Field F] {J k s r : ℕ}
+  (ξ : Polynomial F →ₗ[F] F) (hJ : 2 ≤ J) (hJk : J ≤ k) (hr : r ≤ k) (hs : 2 * k ≤ s) :
+  ∃ G,
+    G ≠ 0 ∧
+      G.natDegree ≤ 2 * k ∧
+        ∀ (P : Polynomial F),
+          P ≠ 0 →
+            IsCoprime G P →
+              P.natDegree ≤ 2 * (J / 8) →
+                roughSpace ξ s r ⊔ polynomialBlock (s + 1 - P.natDegree) P = Polynomial.degreeLT F (s + 1) ∧
+                  Module.finrank F ↥(roughSpace ξ s r ⊓ polynomialBlock (s + 1 - P.natDegree) P) + P.natDegree =
+                    Module.finrank F ↥(roughSpace ξ s r)
+'FunctionFieldLRC.Quadratic.LinearRange.rough_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.rough_space_card.{u_1} {F : Type u_1} [Field F] {s r k J : ℕ} [Fintype F]
+  (ξ : Polynomial F →ₗ[F] F) (hq : 64 ≤ Fintype.card F) (hJ : 2 ≤ J) (hJk : J ≤ k) (hkq : k ≤ Fintype.card F)
+  (hr : r ≤ k) (hs : 2 * k ≤ s) :
+  Nat.card { u // ∀ (p : Polynomial F), Irreducible p → p ∣ ↑u → J ≤ p.natDegree } * J ≤
+    512 * Nat.card ↥(roughSpace ξ s r)
+'FunctionFieldLRC.Quadratic.LinearRange.rough_space_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_space.{u_1} {F : Type u_1} [Field F] {f x y : Polynomial F} {D k : ℕ}
+  (hfD : f.natDegree = D) (hD : 0 < D) (hx : x ≠ 0) (hxD : x.natDegree ≤ D) (hy : y ≠ 0) (hyD : y.natDegree ≤ D)
+  (hh : k < pairHeight f x) :
+  ∃ ξ,
+    ∃ r ≤ k,
+      ∀ (u : Polynomial F),
+        u ∈ roughSpace ξ (pairHeight f x - k - 1) r ↔
+          ∃ z ∈ Polynomial.degreeLT F D,
+            InKernel D k x (chartPoint f D k z) ∧ InKernel D k y (chartPoint f D k z) ∧ (numerator f x) z = u
+'FunctionFieldLRC.Quadratic.LinearRange.mark_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.numerator_count.{u_1} {F : Type u_1} [Field F] {f x : Polynomial F} {D k : ℕ}
+  [Fintype F] (hf : f ≠ 0) (hx : x ≠ 0) (hfD : f.natDegree = D) (hxD : x.natDegree ≤ D) {U : Finset (Polynomial F)}
+  (hU : ∀ p ∈ U, p ∈ Polynomial.degreeLT F (pairHeight f x - k)) :
+  Nat.card { z // (numerator f x) ↑z ∈ U } = Fintype.card F ^ (Removal.center f x).natDegree * U.card
+'FunctionFieldLRC.Quadratic.LinearRange.numerator_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_separated.{u_1} {F : Type u_1} [Field F] {k J : ℕ}
+  {x y f z Q R T U : Polynomial F} (hf : f ≠ 0) (hx : ResidueMark k J f z x Q R) (hy : ResidueMark k J f z y T U)
+  (h : pairHeight x y ≤ k) : pairHeight x y = 0
+'FunctionFieldLRC.Quadratic.LinearRange.mark_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_shape.{u_1} {F : Type u_1} [Field F] {k J : ℕ} {x y f z : Polynomial F}
+  {e : Edge F} {Q R T U : Polynomial F} (hf : f ≠ 0) (hz : IsCoprime f z) (hx : ResidueMark k J f z x Q R)
+  (hy : ResidueMark k J f z y T U) (he : e.Valid k x f y) (hj : e.j < J) :
+  e.A.natDegree = e.j ∧
+    e.C.natDegree = e.j ∧
+      IsCoprime e.A e.C ∧ e.A ∣ Removal.center f y ∧ e.C ∣ Removal.center f x ∧ IsCoprime e.A e.B ∧ IsCoprime e.C e.B
+'FunctionFieldLRC.Quadratic.LinearRange.mark_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_center_shape.{u_1} {F : Type u_1} [Field F] {k J : ℕ}
+  {x y f z : Polynomial F} {e : Edge F} {Q R T U : Polynomial F} (hf : f ≠ 0) (hz : IsCoprime f z)
+  (hx : ResidueMark k J f z x Q R) (hy : ResidueMark k J f z y T U) (he : e.Valid k x f y) (hj : e.j < J) :
+  Associated (Removal.center f x) (e.C * Removal.center (Removal.center f x) (Removal.center f y)) ∧
+    Associated (Removal.center f y) (e.A * Removal.center (Removal.center f x) (Removal.center f y))
+'FunctionFieldLRC.Quadratic.LinearRange.mark_center_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_count_low.{u_1} {F : Type u_1} [Field F] {k J : ℕ} {x y f : Polynomial F}
+  {e : Edge F} [Fintype F] (hf : f ≠ 0) (hJ : 2 ≤ J) (hjk : J ≤ k) (hq : 16 ≤ Fintype.card F)
+  (hfar : 3 * k < pairHeight f x) (he : e.Valid k x f y) (hj : e.j < J) :
+  J * Nat.card (jointMarks f x y k J) * Fintype.card F ^ e.j ≤ Fintype.card F ^ (f.natDegree - k)
+'FunctionFieldLRC.Quadratic.LinearRange.mark_count_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_orient_cost.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq β]
+  (X : Finset α) (W : α → α → ℝ) (B : α → α → β) (D : α → Finset β) (p : α → β → ℝ) {K : ℝ}
+  (hs : ∀ x ∈ X, ∀ y ∈ X, W x y = W y x) (hW : ∀ x ∈ X, ∀ y ∈ X, 0 ≤ W x y)
+  (hB : ∀ x ∈ X, ∀ y ∈ X, 0 < W x y → B x y ∈ D x) (hp : ∀ x ∈ X, ∀ b ∈ D x, 0 ≤ p x b)
+  (hpp : ∀ x ∈ X, ∀ y ∈ X, 0 < W x y → 0 < p x (B x y)) (C : α → β → ℝ)
+  (hc : ∀ x ∈ X, ∀ b ∈ D x, ∑ y ∈ X with B x y = b, W x y / p y (B y x) ≤ C x b)
+  (hk : ∀ x ∈ X, ∑ b ∈ D x, p x b * C x b ≤ K) : ∑ x ∈ X, ∑ y ∈ X, W x y ≤ K * ↑X.card
+'FunctionFieldLRC.Quadratic.LinearRange.mark_orient_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_union.{u_1} {F : Type u_1} [Field F] {D k J : ℕ} {S : Finset (Polynomial F)}
+  {g : Polynomial F} [Fintype F] {B : ℝ} {H : Polynomial F → Polynomial F → CoeffSpace F (D + k) → Prop}
+  (hc : ↑(Fintype.card F) * ↑(doubleCount D k S g) ≤ B * ↑S.card * ↑(Fintype.card F) ^ D / ↑(Fintype.card F) ^ k)
+  (hh : ∀ x ∈ S, ∀ (w : CoeffSpace F (D + k)), H g x w → doubleHit D k S g w) :
+  (markWeight (Fintype.card F) D k J * MarkRow.mass (fun x => 1) fun w => 0 < MarkRow.R S (H g) w) ≤
+    B * ↑J / ↑(Fintype.card F) * ↑S.card
+'FunctionFieldLRC.Quadratic.LinearRange.mark_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_typical.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k N : ℕ}
+  {S : Finset (Polynomial F)} {b : ℝ} (h : Screened D k N S) (hcore : shortCore (10 ^ 48) D k S)
+  (hq : 10 ^ 60 ≤ Fintype.card F) (hD : D ≤ Fintype.card F ^ 2) (hb : 2 ≤ b) (hbq : b ^ 64 = ↑(Fintype.card F))
+  (hn : Fintype.card F ^ k ≤ N) (hN : N ≤ projectiveThreshold (Fintype.card F) k) : ∃ C G ν, TypicalFamily D k S C G ν b
+'FunctionFieldLRC.Quadratic.LinearRange.mark_typical' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_single.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k J : ℕ}
+  {f x : Polynomial F} (hf : f ≠ 0) (hx : x ≠ 0) (hfD : f.natDegree = D) (hxD : x.natDegree = D)
+  (hfar : 3 * k < pairHeight f x) (hJ : 2 ≤ J) (hjk : J ≤ k) (hf1 : markOmega 1 f ≤ 10 ^ 14)
+  (hf2 : markOmega 2 f ≤ 10 ^ 14 * Fintype.card F) (hx1 : markOmega 1 x ≤ 10 ^ 14)
+  (hx2 : markOmega 2 x ≤ 10 ^ 14 * Fintype.card F) (hD : D ≤ Fintype.card F ^ 2) (hq : 10 ^ 20 * k ≤ Fintype.card F) :
+  Fintype.card F ^ (D - k) ≤ 32 * J * Nat.card { z // chartMark k J f x ↑z } ∧
+    J * Nat.card { z // chartMark k J f x ↑z } ≤ Fintype.card F ^ (D - k)
+'FunctionFieldLRC.Quadratic.LinearRange.mark_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_joint_unrelated.{u_1} {F : Type u_1} [Field F] {f x y : Polynomial F}
+  {J k : ℕ} [Fintype F] (hq : 64 ≤ Fintype.card F) (hJ : 2 ≤ J) (hJk : J ≤ k) (hkq : k ≤ Fintype.card F)
+  (hhx : 3 * k < pairHeight f x) (hhy : 3 * k < pairHeight f y) (hxy : 0 < pairHeight x y)
+  (hn : ¬Transition.related k x f y) :
+  J * Fintype.card F ^ (3 * k) * Nat.card { z // chartMark k J f x ↑z ∧ chartMark k J f y ↑z } ≤
+    512 * Fintype.card F ^ (f.natDegree + k)
+'FunctionFieldLRC.Quadratic.LinearRange.mark_joint_unrelated' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_waste_sum.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k J : ℕ}
+  {S Y : Finset (Polynomial F)} {f : Polynomial F} (hJ : 2 ≤ J) (hjk : J ≤ k) (hkq : k ≤ Fintype.card F)
+  (hq : 64 ≤ Fintype.card F) (hD : k ≤ D) (hd : FamilyInDegree D S) (hs : Separated S) (hf : f ∈ S)
+  (hfull : f.natDegree = D) (hY : Y ⊆ S) (hn : S.card ≤ 2 * Fintype.card F ^ k)
+  (ht : ∀ x ∈ Y, shortEdge (10 ^ 48) D k S f x)
+  (hu : ∀ x ∈ Y, markWeight (Fintype.card F) D k J * MarkRow.mass (fun x => 1) (marked D k J f x) ≤ 1) :
+  markWeight (Fintype.card F) D k J * pairWaste Y (marked D k J f) (keepMark k J f) ≤
+    10 ^ 51 * ↑S.card + ∑ x ∈ Y, ∑ y ∈ Y, lowCharge k J f x y
+'FunctionFieldLRC.Quadratic.LinearRange.mark_waste_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.marking_of_small.{u} {A : ℕ} (h : SmallRelationStep A) : MarkingStep (markCost A)
+'FunctionFieldLRC.Quadratic.LinearRange.marking_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.slope_of_small.{u} {A : ℕ} (h : SmallRelationStep A) :
+  ∃ c,
+    0 < c ∧
+      ∀ (F : Type u) [inst : Field F] [inst_1 : Fintype F] (k : ℕ),
+        1 ≤ k → ↑k ≤ c * ↑(Fintype.card F) → coveringNumber F k = projectiveThreshold (Fintype.card F) k
+'FunctionFieldLRC.Quadratic.LinearRange.slope_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.degree_barrier.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k : ℕ}
+  {S : Finset (Polynomial F)} {N : ℕ} (hs : Screened D k N S) (hcore : shortCore (10 ^ 48) D k S) (hk : 2 ≤ k)
+  (hd : 2048 * k < D) (hlin : 10 ^ 210 * k ≤ Fintype.card F) (hn : Fintype.card F ^ k ≤ N)
+  (hN : N < projectiveThreshold (Fintype.card F) k) : Fintype.card F ≤ 10 ^ 22 * D
+'FunctionFieldLRC.Quadratic.LinearRange.degree_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.quadratic_bound.{u} (F : Type u) [Field F] [Fintype F] (k : ℕ) (hk : 1 ≤ k)
+  (hlin : 10 ^ 210 * k ≤ Fintype.card F) (hquad : 10 ^ 29 * k ^ 2 ≤ Fintype.card F) :
+  coveringNumber F k = projectiveThreshold (Fintype.card F) k
+'FunctionFieldLRC.Quadratic.LinearRange.quadratic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.quadratic_threshold.{u} : QuadraticThreshold
+'FunctionFieldLRC.Quadratic.LinearRange.quadratic_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_large.{u_1, u_2} {α : Type u_1} {β : Type u_2} {e D : ℕ} {Y : Finset α}
+  [DecidableEq β] {R : Finset β} {v : α → Finset β} {p : β → ℝ} (he : 1 ≤ e) (hv : ∀ y ∈ Y, v y ⊆ R)
+  (hd : ∀ y ∈ Y, (v y).card ≤ D) (hi : ∀ y ∈ Y, ∀ z ∈ Y, y ≠ z → (v y ∩ v z).card ≤ 2 * e)
+  (hs : 16 * ↑e ≤ ∑ i ∈ R, p i ^ 2) (hm : ∀ y ∈ Y, (∑ i ∈ R, p i ^ 2) / 2 ≤ ∑ i ∈ v y, p i) :
+  ↑Y.card * ∑ i ∈ R, p i ^ 2 ≤ 8 * ↑D
+'FunctionFieldLRC.Quadratic.LinearRange.mark_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_cubic_poly.{u_1, u_2} {F : Type u_1} {α : Type u_2} [Field F] {Y : Finset α}
+  {V : α → Polynomial F} {R : Finset (Polynomial F)} {Inc : Polynomial F → α → Prop} [Fintype F]
+  [(r : Polynomial F) → (y : α) → Decidable (Inc r y)] {p : Polynomial F → ℝ} {u : α → ℝ} (hinj : Set.InjOn V ↑Y)
+  (hv : ∀ y ∈ Y, (V y).natDegree ≤ 3) (hr : ∀ r ∈ R, r.Monic ∧ Irreducible r ∧ r.natDegree = 3) (hp : ∀ r ∈ R, 0 ≤ p r)
+  (hi : ∀ r ∈ R, ∀ y ∈ Y, ∀ z ∈ Y, Inc r y → Inc r z → r ∣ V y - V z)
+  (hu : ∀ y ∈ Y, ∑ r ∈ R, p r ^ 2 ≤ u y ∧ 0 < u y ∧ u y / 2 ≤ ∑ r ∈ R, if Inc r y then p r else 0) :
+  (∑ y ∈ Y, u y) ^ 3 ≤ 10 ^ 30 * ↑(Fintype.card F) ^ 3 * (∑ r ∈ R, p r) ^ 2
+'FunctionFieldLRC.Quadratic.LinearRange.mark_cubic_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_fiber_cubic.{u_1, u_2} {F : Type u_1} {α : Type u_2} [Field F] {e a : ℕ}
+  {Y : Finset α} {L : α → Polynomial F} {U : Finset (Polynomial F)} [Fintype F] (hi : Set.InjOn L ↑Y)
+  (hL : ∀ y ∈ Y, (L y).natDegree ≤ e) (hU : ∀ p ∈ U, p.Monic ∧ Irreducible p)
+  (hd : ∀ p ∈ U, ∀ y ∈ Y, ∀ z ∈ Y, p ∣ L y - L z) (ha : a ≤ ∑ p ∈ U, p.natDegree) :
+  ∃ T π V,
+    T.card ≤ Fintype.card F ^ (e - 3 - a) ∧
+      (∀ y ∈ Y, π y ∈ T) ∧
+        (∀ y ∈ Y, L y = π y + (∏ p ∈ U, p) * V y ∧ (V y).natDegree ≤ 3) ∧ ∀ c ∈ T, Set.InjOn V ↑({y ∈ Y | π y = c})
+'FunctionFieldLRC.Quadratic.LinearRange.mark_fiber_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_allocation_two.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3}
+  [DecidableEq β] [DecidableEq γ] {K : ℝ} (Y : Finset α) (R₃ : Finset β) (R₄ : Finset γ) (V₃ : α → Finset β)
+  (V₄ : α → Finset γ) (p₃ : β → ℝ) (p₄ : γ → ℝ) (m₃ m₄ w : α → ℝ) (h₃ h₄ : ℕ) (hv₃ : ∀ y ∈ Y, V₃ y ⊆ R₃)
+  (hv₄ : ∀ y ∈ Y, V₄ y ⊆ R₄) (hp₃ : ∀ r ∈ R₃, 0 ≤ p₃ r) (hp₄ : ∀ r ∈ R₄, 0 ≤ p₄ r) (hm₃ : ∀ y ∈ Y, 0 ≤ m₃ y)
+  (hm₄ : ∀ y ∈ Y, 0 ≤ m₄ y) (hw : ∀ y ∈ Y, 0 ≤ w y) (hk : 0 ≤ K)
+  (hl₃ : ∀ y ∈ Y, ∀ (U : Finset β), U.card < h₃ → m₃ y ≤ ∑ r ∈ V₃ y \ U, p₃ r)
+  (hl₄ : ∀ y ∈ Y, ∀ (U : Finset γ), U.card < h₄ → m₄ y ≤ ∑ r ∈ V₄ y \ U, p₄ r)
+  (hf : ∀ U ⊆ R₃, U.card = h₃ → ∀ T ⊆ R₄, T.card = h₄ → ∑ y ∈ Y with U ⊆ V₃ y ∧ T ⊆ V₄ y, w y ≤ K) :
+  ∑ y ∈ Y, w y * m₃ y ^ h₃ * m₄ y ^ h₄ ≤ K * (∑ r ∈ R₃, p₃ r) ^ h₃ * (∑ r ∈ R₄, p₄ r) ^ h₄
+'FunctionFieldLRC.Quadratic.LinearRange.mark_allocation_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_label_orient.{u_1, u_2} {α : Type u_1} {F : Type u_2} [Field F] [Fintype F]
+  (X : Finset α) (H : α → Polynomial F) (B : α → α → Polynomial F) (W : α → α → ℝ) {K : ℝ} (hk : 0 ≤ K)
+  (hs : ∀ x ∈ X, ∀ y ∈ X, W x y = W y x) (hw : ∀ x ∈ X, ∀ y ∈ X, 0 ≤ W x y)
+  (hb : ∀ x ∈ X, ∀ y ∈ X, 0 < W x y → LabelAllowed (H x) (B x y))
+  (hc :
+    ∀ x ∈ X,
+      ∀ (a : Polynomial F),
+        (∃ y ∈ X, 0 < W x y ∧ B x y = a) → ∑ y ∈ X with 0 < W x y ∧ B x y = a, W x y * labelCost (H y) (B y x) ≤ K) :
+  ∑ x ∈ X, ∑ y ∈ X, W x y ≤ K * ↑X.card
+'FunctionFieldLRC.Quadratic.LinearRange.mark_label_orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.labelType_card.{u_1} {F : Type u_1} [Field F] {H : Polynomial F} {e h r : ℕ}
+  [Fintype F] (hH : H ≠ 0) (hn : (labelType H e h r).Nonempty) :
+  (labelType H e h r).card * r.factorial ≤ 100 ^ e * markOmega 3 H ^ r * markOmega 4 H ^ ((e - 3 * h) / 4)
+'FunctionFieldLRC.Quadratic.LinearRange.labelType_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.mark_decay {q D T M : ℝ} {e h r t : ℕ} (hq : 10 ^ 1000 ≤ q) (hd : 0 ≤ D)
+  (hdq : 10 ^ 1000 * D ≤ q ^ 2) (ht : 0 ≤ T) (htd : T ≤ D) (hm : 0 ≤ M) (hsq : 0 < h → T ^ 2 ≤ 16 * ↑e * q ^ 3)
+  (hmul : 0 < h → M * T ≤ 16 * ↑e * q * D) (_he : 3 ≤ e) (hl : 3 * h + 4 * t ≤ e) (hu : e ≤ 3 * h + 4 * t + 3)
+  (hr : r ≤ h) (hr0 : r = 0 ↔ h = 0) (hn : 1 ≤ h + t) :
+  ((↑e + 1) ^ 2 * (10 ^ 80) ^ e * q ^ (e + 1 - (3 * h + 4 * t)) * if h = 0 then 1 else M * T ^ (h - 1)) * D ^ t *
+          (T ^ r * D ^ t) /
+        ↑r.factorial ^ 2 /
+      q ^ e ≤
+    Real.exp (10 ^ 1000) * (1 + D / q)
+'FunctionFieldLRC.Quadratic.LinearRange.mark_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.large_label_bound.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k J N e h r : ℕ}
+  {S C G Y : Finset (Polynomial F)} {ν : Polynomial F → ℝ} {b : ℝ} {f x a : Polynomial F}
+  (row : LabelRow D k J S C ν b f x a Y) (ht : TypicalFamily D k S C G ν b) (hs : Screened D k N S)
+  (hD : D ≤ Fintype.card F ^ 2) (hq : 10 ^ 1000 * k ≤ Fintype.card F) (hk : 2 ≤ k) (hf : f ∈ G) (heq : a.natDegree = e)
+  (he : 3 ≤ e) (_hek : e < k) (hh : 0 < h) (hl : ∀ y ∈ Y, pairLabel k f y x ∈ labelType (Removal.center f y) e h r)
+  (hen : 16 * ↑e ≤ markSquare S C ν 3) :
+  ((↑e + 1) ^ 2 * ∑ y ∈ Y, labelCost (Removal.center f y) (pairLabel k f y x)) / ↑(Fintype.card F) ^ e ≤
+    Real.exp (10 ^ 1000) * (1 + ↑D / ↑(Fintype.card F))
+'FunctionFieldLRC.Quadratic.LinearRange.large_label_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.uniform_label_bound.{u_1} {F : Type u_1} [Field F] [Fintype F]
+  {D k J N e h r : ℕ} {S C G Y : Finset (Polynomial F)} {ν : Polynomial F → ℝ} {b : ℝ} {f x a : Polynomial F}
+  (row : LabelRow D k J S C ν b f x a Y) (ht : TypicalFamily D k S C G ν b) (hs : Screened D k N S)
+  (hD : 10 ^ 1000 * D ≤ Fintype.card F ^ 2) (hq : 10 ^ 1000 * k ≤ Fintype.card F) (hk : 2 ≤ k) (hf : f ∈ G)
+  (ha : a.natDegree = e) (he : 3 ≤ e) (hek : e < k) (hne : Y.Nonempty)
+  (hop : ∀ y ∈ Y, pairLabel k f y x ∈ labelType (Removal.center f y) e h r) :
+  ((↑e + 1) ^ 2 * ∑ y ∈ Y, labelCost (Removal.center f y) (pairLabel k f y x)) / ↑(Fintype.card F) ^ e ≤
+    Real.exp (10 ^ 1000) * (1 + ↑D / ↑(Fintype.card F))
+'FunctionFieldLRC.Quadratic.LinearRange.uniform_label_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.smallSum_of_budget.{u_1} {F : Type u_1} [Field F] [Fintype F] {D k J N : ℕ}
+  {S C G : Finset (Polynomial F)} {ν : Polynomial F → ℝ} {b K : ℝ} {f : Polynomial F} (hs : Screened D k N S)
+  (ht : TypicalFamily D k S C G ν b) (hf : f ∈ G) (hj : J ≤ k) (hK : 0 ≤ K)
+  (hbudget :
+    ∀ (x a : Polynomial F) (Z : Finset (Polynomial F)),
+      LabelRow D k J S C ν b f x a Z →
+        Z.Nonempty →
+          ∀ (h r : ℕ),
+            3 ≤ a.natDegree →
+              a.natDegree < k →
+                (∀ y ∈ Z, pairLabel k f y x ∈ labelType (Removal.center f y) a.natDegree h r) →
+                  ((↑a.natDegree + 1) ^ 2 * ∑ y ∈ Z, labelCost (Removal.center f y) (pairLabel k f y x)) /
+                      ↑(Fintype.card F) ^ a.natDegree ≤
+                    K) :
+  smallSum k J f (markNeighbors D k S C G ν b f) ≤ K * ↑S.card
+'FunctionFieldLRC.Quadratic.LinearRange.smallSum_of_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.small_relations.{u} : SmallRelationStep relationCost
+'FunctionFieldLRC.Quadratic.LinearRange.small_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.uniform_descent.{u} : DescentStep (kernelCost (markCost relationCost))
+'FunctionFieldLRC.Quadratic.LinearRange.uniform_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.fracNorm_lt_iff.{u_1} {F : Type u_1} [Field F] {k q : ℕ} (hq : 1 < q) (β : LaurentSeries F) :
+  fracNorm q β < 1 / ↑q ^ k ↔ ∀ (i : Fin k), β.coeff (↑↑i + 1) = 0
+'FunctionFieldLRC.Quadratic.fracNorm_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.normCover_iff_exists_isCoveringFamily.{u_1} {F : Type u_1} [Field F] {k : ℕ}
+  {S : Finset (Polynomial F)} [Fintype F] : NormCover (Fintype.card F) k S ↔ ∃ D, IsCoveringFamily D k S
+'FunctionFieldLRC.Quadratic.normCover_iff_exists_isCoveringFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FunctionFieldLRC.Quadratic.coveringNumber_attained.{u_1} (F : Type u_1) [Field F] [Fintype F] (k : ℕ) :
+  ∃ S, NormCover (Fintype.card F) k S ∧ S.card = coveringNumber F k
+'FunctionFieldLRC.Quadratic.coveringNumber_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.coveringNumber_le_card.{u_1} {F : Type u_1} [Field F] [Fintype F] {k : ℕ}
+  {S : Finset (Polynomial F)} (hc : NormCover (Fintype.card F) k S) : coveringNumber F k ≤ S.card
+'FunctionFieldLRC.Quadratic.coveringNumber_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.coveringNumber_eq_iff.{u_1} (F : Type u_1) [Field F] [Fintype F] (k : ℕ) :
+  coveringNumber F k = projectiveThreshold (Fintype.card F) k ↔
+    ∀ (D : ℕ) (S : Finset (Polynomial F)), IsCoveringFamily D k S → projectiveThreshold (Fintype.card F) k ≤ S.card
+'FunctionFieldLRC.Quadratic.coveringNumber_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.linear_iff_real_slope.{u} :
+  LinearThreshold ↔
+    ∃ c,
+      0 < c ∧
+        ∀ (F : Type u) [inst : Field F] [inst_1 : Fintype F] (k : ℕ),
+          1 ≤ k → ↑k ≤ c * ↑(Fintype.card F) → coveringNumber F k = projectiveThreshold (Fintype.card F) k
+'FunctionFieldLRC.Quadratic.LinearRange.linear_iff_real_slope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.explicitSlope_pos : 0 < explicitSlope
+'FunctionFieldLRC.Quadratic.LinearRange.explicitSlope_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.exact_linear_bound.{u} (F : Type u) [Field F] [Fintype F] (k : ℕ) (hk : 1 ≤ k)
+  (hb : explicitDenominator * k ≤ Fintype.card F) : coveringNumber F k = projectiveThreshold (Fintype.card F) k
+'FunctionFieldLRC.Quadratic.LinearRange.exact_linear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.exact_linear_slope.{u} (F : Type u) [Field F] [Fintype F] (k : ℕ) (hk : 1 ≤ k)
+  (hb : ↑k ≤ explicitSlope * ↑(Fintype.card F)) : coveringNumber F k = projectiveThreshold (Fintype.card F) k
+'FunctionFieldLRC.Quadratic.LinearRange.exact_linear_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.sharp_laurent_threshold.{u} (F : Type u) [Field F] [Fintype F] (k : ℕ)
+  (hk : 1 ≤ k) (hb : ↑k ≤ explicitSlope * ↑(Fintype.card F)) :
+  (∀ (S : Finset (Polynomial F)),
+      (∀ f ∈ S, f ≠ 0) →
+        S.card < ∑ i ∈ Finset.range (k + 1), Fintype.card F ^ i →
+          ∃ α, IsTime α ∧ ∀ f ∈ S, 1 / ↑(Fintype.card F) ^ k ≤ fracNorm (Fintype.card F) (α * speed f)) ∧
+    ∃ S, NormCover (Fintype.card F) k S ∧ (∀ f ∈ S, f.Monic) ∧ S.card = ∑ i ∈ Finset.range (k + 1), Fintype.card F ^ i
+'FunctionFieldLRC.Quadratic.LinearRange.sharp_laurent_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.function_field_linear_threshold.{u} : LinearThreshold
+'FunctionFieldLRC.Quadratic.LinearRange.function_field_linear_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FunctionFieldLRC.Quadratic.LinearRange.function_field_real_slope.{u} :
+  ∃ c,
+    0 < c ∧
+      ∀ (F : Type u) [inst : Field F] [inst_1 : Fintype F] (k : ℕ),
+        1 ≤ k → ↑k ≤ c * ↑(Fintype.card F) → coveringNumber F k = projectiveThreshold (Fintype.card F) k
+'FunctionFieldLRC.Quadratic.LinearRange.function_field_real_slope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def FunctionFieldLRC.Quadratic.LinearRange.LinearThreshold.{u} : Prop :=
+∃ C,
+  0 < C ∧
+    ∀ (F : Type u) [inst : Field F] [inst_1 : Fintype F] (k : ℕ),
+      1 ≤ k → C * k ≤ Fintype.card F → coveringNumber F k = projectiveThreshold (Fintype.card F) k
+def FunctionFieldLRC.projectiveThreshold : ℕ → ℕ → ℕ :=
+fun q k => ∑ i ∈ Finset.range (k + 1), q ^ i
+def FunctionFieldLRC.Quadratic.IsTime.{u_1} : {F : Type u_1} → [inst : Field F] → LaurentSeries F → Prop :=
+fun {F} [Field F] α => ∀ z ≤ 0, α.coeff z = 0
+def FunctionFieldLRC.Quadratic.speed.{u_1} : {F : Type u_1} → [inst : Field F] → Polynomial F →ₐ[F] LaurentSeries F :=
+fun {F} [Field F] => Polynomial.aeval ((HahnSeries.single (-1)) 1)
+def FunctionFieldLRC.Quadratic.fracNorm.{u_1} : {F : Type u_1} → [inst : Field F] → ℕ → LaurentSeries F → ℝ :=
+fun {F} [Field F] q β => if h : ∃ n, β.coeff (↑n + 1) ≠ 0 then 1 / ↑q ^ (Nat.find h + 1) else 0
+def FunctionFieldLRC.Quadratic.NormCover.{u_1} : {F : Type u_1} →
+  [inst : Field F] → ℕ → ℕ → Finset (Polynomial F) → Prop :=
+fun {F} [Field F] q k S =>
+  (∀ f ∈ S, f ≠ 0) ∧ ∀ (α : LaurentSeries F), IsTime α → ∃ f ∈ S, fracNorm q (α * speed f) < 1 / ↑q ^ k
+def FunctionFieldLRC.Quadratic.coveringNumber.{u_1} : (F : Type u_1) → [Field F] → [Fintype F] → ℕ → ℕ :=
+fun F [Field F] [Fintype F] k => Nat.find ⋯
+def FunctionFieldLRC.Quadratic.LinearRange.relationCost : ℕ :=
+10 ^ 1010 + ⌈Real.exp (10 ^ 1000)⌉₊
+def FunctionFieldLRC.Quadratic.LinearRange.markCost : ℕ → ℕ :=
+fun A => 10 ^ 60 + A + 16 * (10 ^ 51 + A) ^ 4
+def FunctionFieldLRC.Quadratic.LinearRange.kernelCost : ℕ → ℕ :=
+fun A => 10 ^ 12 * A + (8 * A) ^ 516
+def FunctionFieldLRC.Quadratic.LinearRange.denominator : ℕ → ℕ :=
+fun C => 10 ^ 40 + (8200000000 + 4 * C * C)
+def FunctionFieldLRC.Quadratic.LinearRange.explicitDenominator : ℕ :=
+denominator (kernelCost (markCost relationCost))
+def FunctionFieldLRC.Quadratic.LinearRange.explicitSlope : ℝ :=
+(↑explicitDenominator)⁻¹
